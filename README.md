@@ -1,12 +1,10 @@
-# Aryan Raikwar Portfolio
+# Aryan Raikwar · Engineering portfolio
 
-Personal portfolio for Aryan Raikwar, built to present AI/ML, Python, web, and research-oriented projects in one place.
+[Explore the portfolio](https://aaryaninvincible-portfolio.vercel.app/) · [Source](src/) · [Firebase database rules](database.rules.json)
 
-## Overview
+A React and TypeScript site for exploring my AI/ML research, computer vision demos and software projects. Start with GestureX for a computer vision example or Optical Fibre Daylighting for a simulation.
 
-This is a React + TypeScript portfolio application powered by Vite. It includes project showcases, certificates, resume access, contact workflows, GitHub project listings, and interactive demo pages for selected work.
-
-Live portfolio: [aaryaninvincible-portfolio.vercel.app](https://aaryaninvincible-portfolio.vercel.app/)
+Vite builds the frontend. Firebase supports contact submissions and admin workflows.
 
 ## Features
 

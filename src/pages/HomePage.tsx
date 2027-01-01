@@ -30,7 +30,7 @@ import { MiniGames } from '../components/MiniGames';
 import { MusicPlaylistWidget } from '../components/MusicPlaylist';
 import { TechStackShowcase } from '../components/TechStackShowcase';
 import { LiquidGlassDrop } from '../components/LiquidGlassDrop';
-import { mainBigProjects } from '../data/mainProjects';
+import { buildCatalog } from '../data/catalog';
 import { linkedInCertificates } from '../data/profile';
 import { fetchGitHubProjects } from '../lib/github';
 import {
@@ -63,24 +63,6 @@ const ProjectIcon = ({ index }: { index: number }) => {
     <Bot className="h-12 w-12 text-primary" />,
   ];
   return icons[index % icons.length];
-};
-
-const ProjectViewsBadge = () => {
-  const [views, setViews] = useState(() => Math.floor(Math.random() * 500) + 50);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setViews(prev => prev + Math.floor(Math.random() * 3));
-    }, 5000 + Math.random() * 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold shrink-0 ml-auto">
-      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-      <span>{views.toLocaleString()} Live Views</span>
-    </div>
-  );
 };
 
 export const HomePage: React.FC = () => {
@@ -117,28 +99,15 @@ export const HomePage: React.FC = () => {
     };
   }, []);
 
-  const projects = useMemo(() => {
-    const byId = new Map<string, PortfolioProject>();
-    // Priority: mainBigProjects first, then adminProjects, then githubProjects
-    mainBigProjects.forEach((project) => {
-      byId.set(project.id, project);
-    });
-    adminProjects.forEach((project) => {
-      byId.set(project.id, { ...byId.get(project.id), ...project });
-    });
-    githubProjects.forEach((project) => {
-      if (!byId.has(project.id)) {
-        byId.set(project.id, project);
-      }
-    });
-    return Array.from(byId.values());
-  }, [adminProjects, githubProjects]);
+  const projects = useMemo(() => buildCatalog(adminProjects, githubProjects), [adminProjects, githubProjects]);
+
 
   const filteredProjects = useMemo(() => {
     if (selectedProjectCategory === 'All Innovations') {
-      return projects.filter((p) => p.featured !== false);
+      return projects.filter((p) => !p.id.startsWith('ghp-') && p.featured !== false);
     }
     return projects.filter((p) => {
+      if (p.id.startsWith('ghp-')) return false;
       const text = `${p.category} ${p.title} ${p.technologies.join(' ')}`.toLowerCase();
       if (selectedProjectCategory === 'Cyber-Physical & Security') {
         return text.includes('scada') || text.includes('cyber') || text.includes('security') || text.includes('challan') || text.includes('twin') || text.includes('solarfiber');
@@ -229,6 +198,7 @@ export const HomePage: React.FC = () => {
                 width={400}
                 height={500}
                 loading="eager"
+                fetchPriority="high"
                 decoding="async"
                 className="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
               />
@@ -718,7 +688,7 @@ export const HomePage: React.FC = () => {
         <div className="text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-mono mb-2 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
             <ShieldCheck size={14} className="text-emerald-400" />
-            <span>Proprietary IP Protected &bull; Source Code Safeguarded Against Theft</span>
+            <span>Selected work &bull; Projects and live demos</span>
           </div>
           <span className="section-kicker font-mono uppercase tracking-widest text-xs">Flagship Portfolio &amp; Major Systems</span>
           <h2 className="text-3xl md:text-5xl font-orbitron font-black text-light">
@@ -752,18 +722,18 @@ export const HomePage: React.FC = () => {
         <div className="text-center">
           <span className="text-xs font-mono text-slate-400">
             Showing top <span className="text-primary font-bold">{displayedProjects.length}</span> of{' '}
-            <span className="text-light font-bold">{filteredProjects.length}</span> Flagship Innovations
+            <span className="text-light font-bold">{filteredProjects.length}</span> projects
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {displayedProjects.map((project, index) => (
             <GlassCard key={project.id} className="group flex flex-col h-full overflow-hidden hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,115,0,0.15)] transition-all duration-300">
-              <div className="h-48 sm:h-52 bg-white/[0.02] backdrop-blur-sm relative overflow-hidden flex items-center justify-center border-b border-white/10">
+              <div className="aspect-[8/5] bg-white/[0.02] backdrop-blur-sm relative overflow-hidden flex items-center justify-center border-b border-white/10">
                 {project.videoUrl ? (
                   <video src={project.videoUrl} className="h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" autoPlay muted loop playsInline />
                 ) : project.imageUrl ? (
-                  <img src={project.imageUrl} className="h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" alt={project.title} loading="lazy" />
+                  <img src={project.imageUrl} className="h-full w-full object-contain motion-safe:group-hover:scale-105 transition-transform duration-500" decoding="async" alt={project.title} loading="lazy" />
                 ) : (
                   <ProjectIcon index={index} />
                 )}
@@ -820,13 +790,13 @@ export const HomePage: React.FC = () => {
                         Demo <ExternalLink size={13} />
                       </a>
                     )}
-                    <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 shadow-[0_0_10px_rgba(16,185,129,0.12)] cursor-default select-none" title="Source code is protected by proprietary IP security against unauthorized duplication">
-                      <ShieldCheck size={13} className="text-emerald-400" /> Source Protected
-                    </span>
-                    <a href={`/buy-projects?select=${encodeURIComponent(project.id)}`} className="text-xs sm:text-sm font-bold text-accent hover:text-white inline-flex items-center gap-1 transition-colors">
-                      Buy Project <ShoppingBag size={13} />
-                    </a>
-                    <ProjectViewsBadge />
+                    {project.repoUrl ? (
+                      <a href={project.repoUrl} target="_blank" rel="noreferrer" className="text-sm font-bold text-secondary hover:underline">GitHub ↗</a>
+                    ) : (
+                      <a href={`/buy-projects?select=${encodeURIComponent(project.id)}`} className="text-sm font-bold text-accent inline-flex items-center gap-1">
+                        Buy Project <ShoppingBag size={13} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -926,12 +896,12 @@ export const HomePage: React.FC = () => {
                       href={`/buy-projects?select=${encodeURIComponent(selectedSpecProject.id)}`}
                       className="px-5 py-2.5 rounded-xl liquid-glass-capsule text-white font-bold font-sans text-sm hover:border-primary/50 transition-all inline-flex items-center gap-1.5"
                     >
-                      Buy Verified Source <ShoppingBag size={15} />
+                      Request project <ShoppingBag size={15} />
                     </a>
                   </div>
 
                   <span className="text-xs text-emerald-400 flex items-center gap-1.5 font-mono">
-                    <ShieldCheck size={14} /> Proprietary Code Protected
+                    {selectedSpecProject.repoUrl ? <a href={selectedSpecProject.repoUrl} target="_blank" rel="noreferrer">View on GitHub ↗</a> : 'Proprietary Code Protected'}
                   </span>
                 </div>
               </motion.div>
@@ -962,7 +932,7 @@ export const HomePage: React.FC = () => {
           )}
 
           <a href="/all-work" className="glass px-8 py-3.5 rounded-xl text-primary font-bold hover:bg-white/10 hover:border-primary/40 transition-all inline-flex items-center gap-2 font-orbitron tracking-wider text-sm shadow-[0_0_20px_rgba(255,115,0,0.2)]">
-            Explore All {projects.length}+ Projects in Showcase <ExternalLink size={16} />
+            Explore all {projects.length} projects <ExternalLink size={16} />
           </a>
         </div>
       </section>

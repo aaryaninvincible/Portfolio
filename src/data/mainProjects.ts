@@ -131,7 +131,6 @@ export const mainBigProjects: PortfolioProject[] = [
       'Kotlin'
     ],
     highlights: 'Real-time AGSL Shader Refraction | 7-Band Chromatic Aberration | 60fps Dynamic Specular Rim Drift | Interactive Web Studio',
-    imageUrl: '/thumbnails/liquid_glass_ui.png',
     repoUrl: 'https://github.com/aaryaninvincible/liquid-glass-ui',
     useCase: 'Next-generation Android glassmorphic UI components, audio visualizer cards, and physical ray refraction.',
     featured: true,
@@ -153,7 +152,6 @@ export const mainBigProjects: PortfolioProject[] = [
       'Audio Waveform'
     ],
     highlights: 'High-Fidelity Audio Streaming | Liquid Glass Compose Shell | Waveform Seeking & FFT Visualizer',
-    imageUrl: '/thumbnails/liquid_glass_ui.png',
     repoUrl: 'https://github.com/aaryaninvincible/BeatWave',
     useCase: 'Daily personal audio streaming, playlist curation, and audiophile sound enhancement.',
     featured: true,
@@ -176,7 +174,6 @@ export const mainBigProjects: PortfolioProject[] = [
     ],
     highlights: 'Realistic Rotating Vinyl Turntable | Interactive Floating Particles | 5-Band Equalizer | Synced Karaoke Lyrics',
     imageUrl: '/thumbnails/retromusic_app.png',
-    repoUrl: 'https://github.com/aaryaninvincible/Music-app',
     useCase: 'Immersive vinyl-style local audio playback, studio audio equalization, and synced karaoke singing.',
     featured: true,
     codeProtected: false,
@@ -377,27 +374,6 @@ export const mainBigProjects: PortfolioProject[] = [
     demoUrl: '/demos/research-paper-management-platform/index.html',
     imageUrl: '/thumbnails/research_paper.png',
     useCase: 'University research departments, lab publication indexing, and automated academic literature review.',
-    featured: true,
-    codeProtected: true,
-    source: 'admin'
-  },
-  {
-    id: 'course-completion-assistant',
-    title: 'Course Completion Assistant & LMS Booster (Manifest V3)',
-    description: 'Enterprise-grade Chrome Extension for online learners (Coursera, Udemy, edX, Canvas) featuring Always-Active window persistence, universal media acceleration, site unlocking, passkey security, and an interactive telemetry dashboard.',
-    category: 'Browser Extensions',
-    badge: 'Chrome Manifest V3',
-    technologies: [
-      'Chrome Extension MV3',
-      'JavaScript ESNext',
-      'Web Platform APIs',
-      'IndexedDB',
-      'Security Passkeys',
-      'LMS Automation'
-    ],
-    highlights: 'Zero-tab throttling persistence | Universal 16x video acceleration | Enterprise passkey vault',
-    imageUrl: '/thumbnails/course_completion.svg',
-    useCase: 'Streamlined online education, study productivity optimization, and video learning acceleration.',
     featured: true,
     codeProtected: true,
     source: 'admin'

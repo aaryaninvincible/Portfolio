@@ -45,7 +45,7 @@ const fallbackStoreProjects: StoreProject[] = [
     title: 'PrepForge — Technical Placement & Code Practice SaaS Platform',
     description: 'Complete placement prep SaaS with isolated Web Worker Python code runner sandbox, 8-step Excel roadmap integration, and timed exam grading.',
     price: 799,
-    imageUrl: '/thumbnails/prepforge.png',
+    imageUrl: '/previews/prepforge-platform.webp',
     category: 'Full Stack',
   },
   {
@@ -53,7 +53,7 @@ const fallbackStoreProjects: StoreProject[] = [
     title: 'Nothing Dialer — Minimalist AMOLED Android Dialer & Telecom Suite',
     description: 'Production-oriented custom Android phone dialer combining the minimalist dot-matrix aesthetic of Nothing OS with native Android InCallService telecom APIs.',
     price: 649,
-    imageUrl: '/thumbnails/nothing_dialer.png',
+    imageUrl: '/previews/nothing-dialer.webp',
     category: 'Mobile & Android',
   },
   {
@@ -61,7 +61,7 @@ const fallbackStoreProjects: StoreProject[] = [
     title: 'Liquid Glass UI — Physical Jetpack Compose & AGSL Optical Engine',
     description: 'Physical liquid glass UI engine with real-time ray refraction, 7-band spectral dispersion, and live optical studio.',
     price: 599,
-    imageUrl: '/thumbnails/liquid_glass_ui.png',
+    imageUrl: '/previews/liquid-glass-ui.webp',
     category: 'Mobile & Android',
   },
   {
@@ -69,7 +69,7 @@ const fallbackStoreProjects: StoreProject[] = [
     title: 'BeatWave — Next-Gen Android Streaming & Music Player',
     description: 'Flagship Android music player showcasing physical liquid glass design, dynamic visualizers, and offline/streaming playback.',
     price: 699,
-    imageUrl: '/thumbnails/liquid_glass_ui.png',
+    imageUrl: '/previews/beatwave-music.webp',
     category: 'Mobile & Android',
   },
   {
@@ -93,7 +93,7 @@ const fallbackStoreProjects: StoreProject[] = [
     title: 'Eventara (Utsav AI) — Editorial Celebration & Event Planner',
     description: 'Full-stack cultural event planning platform with deterministic INR budget allocator, 3D WebGL stage visualizer, and vendor milestones.',
     price: 799,
-    imageUrl: '/thumbnails/utsav_ai.png',
+    imageUrl: '/previews/eventara-utsav-ai.webp',
     demoUrl: 'https://eventara-planner.vercel.app',
     category: 'Full Stack',
   },
@@ -135,7 +135,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Next-generation AI voice and vision copilot designed for low-latency live dialogue, active desktop screen-share analysis, interactive visual troubleshooting, and intelligent code inspection.',
     price: 649,
     demoUrl: 'https://aaryan-synapse-ai.vercel.app/',
-    imageUrl: '/synapse_demo.png',
+    imageUrl: '/previews/synapse-ai.webp',
     category: 'AI / ML',
   },
   {
@@ -151,7 +151,7 @@ const fallbackStoreProjects: StoreProject[] = [
     title: 'Anything-Downloader - Universal Media Processing Suite',
     description: 'Universal multi-platform media downloader (YouTube, Instagram, TikTok, X, Facebook) with adaptive stream muxing, audio extraction, and Docker deployment.',
     price: 499,
-    imageUrl: '/thumbnails/anything_downloader.png',
+    imageUrl: '/previews/anything-downloader.webp',
     category: 'Full Stack',
   },
   {
@@ -160,7 +160,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'AI-driven student guidance and career roadmap platform featuring interactive aptitude tests, domain pathways, and institute dashboards.',
     price: 499,
     demoUrl: 'https://aaryaninvincible.github.io/AI-Based-C-C/',
-    imageUrl: '/thumbnails/ai_based_cc.png',
+    imageUrl: '/previews/ai-based-cc.webp',
     category: 'AI / ML',
   },
   {
@@ -169,7 +169,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Flagship spatial AI platform integrating 21-joint MediaPipe hand landmark tracking, zero-shot Meta SAM object segmentation, touchless air-mouse, and real-time inpainting canvas.',
     price: 599,
     demoUrl: '/demos/GestureX/index.html',
-    imageUrl: '/thumbnails/gesture_x.png',
+    imageUrl: '/previews/gesture-x.webp',
     category: 'AI / ML',
   },
   {
@@ -178,7 +178,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'End-to-end intelligent research paper platform featuring PDF metadata extraction, semantic vector search, AI summarization, and peer review workflows.',
     price: 699,
     demoUrl: '/demos/research-paper-management-platform/index.html',
-    imageUrl: '/thumbnails/research_paper.png',
+    imageUrl: '/previews/research-paper-management-platform.webp',
     category: 'Full Stack',
   },
   {
@@ -187,7 +187,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'A premium CSS & React reproduction of the Windows 11 desktop experience, complete with an interactive Start Menu, taskbar, widgets, and draggable windows.',
     price: 399,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Windows11%20Clone/',
-    imageUrl: 'https://images.unsplash.com/photo-1628277613967-6abca504d0ac?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-149-windows11-clone.webp',
   },
   {
     id: 'store-excel-ai',
@@ -195,7 +195,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'AI-powered spreadsheet editor featuring inline formulas, batch text cleaning, data formatting, and smart sheet operations.',
     price: 349,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/ExcelAI%20Editor/',
-    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-42-excelai-editor.webp',
   },
   {
     id: 'store-spotify-clone',
@@ -203,7 +203,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Fully responsive HTML/CSS/JS clone of the Spotify web player UI with custom playlists, animated music player bars, and hover utilities.',
     price: 299,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Spotify/',
-    imageUrl: 'https://images.unsplash.com/photo-1614680376593-902f74fa0d41?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-125-spotify.webp',
   },
   {
     id: 'store-youtube-clone',
@@ -211,7 +211,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Sleek frontend dashboard clone of YouTube\'s video portal, complete with collapsible sidebars, video player grids, and category filter bars.',
     price: 299,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Youtube-Clone/',
-    imageUrl: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-146-youtube-clone.webp',
   },
   {
     id: 'store-myntra-clone',
@@ -219,7 +219,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'E-commerce store clone mimicking the Myntra design, featuring responsive shopping categories, wishlist, and sliding banners.',
     price: 249,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Myntra-Clone-main/',
-    imageUrl: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-81-myntra-clone-main.webp',
   },
   {
     id: 'store-billing-software',
@@ -235,7 +235,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Real-time communication app built with Node.js and Socket.io, featuring multiple rooms, message timestamps, and active user list.',
     price: 199,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Socket%20IO%20Chat%20App/',
-    imageUrl: 'https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-167-socket-io-chat-app.webp',
   },
   {
     id: 'store-drawing-pad',
@@ -243,7 +243,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'HTML5 canvas drawing board with custom brushes, color palettes, size controls, eraser tool, and export-to-image option.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Drawing%20pad/',
-    imageUrl: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-45-drawing-pad.webp',
   },
   {
     id: 'store-sorting-visualizer',
@@ -251,7 +251,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Interactive algorithm visualizer showing Bubble Sort, Merge Sort, and Quick Sort operations with adjustable execution speeds.',
     price: 199,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Sorting_Visualizer/',
-    imageUrl: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-128-sorting-visualizer.webp',
   },
   {
     id: 'store-mindstate-analyzer',
@@ -259,7 +259,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'AI health application designed to analyze journal logs and evaluate stress and focus metrics with visual charting.',
     price: 249,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/MindState_Analyzer/',
-    imageUrl: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-68-mindstate-analyzer.webp',
   },
   {
     id: 'store-2048-game',
@@ -267,7 +267,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Responsive slider puzzle game built in Vanilla Javascript with smooth sliding cell animations and local high score tracking.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/2048%20Game/',
-    imageUrl: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-3-2048-game.webp',
   },
   {
     id: 'store-bawarchi2',
@@ -299,7 +299,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Clean text writing application featuring rich formatting tools, category tagging, search filters, and automatic local storage.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Note_Pad/',
-    imageUrl: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-90-note-pad.webp',
   },
   {
     id: 'store-attendance-tracker',
@@ -307,7 +307,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Responsive database logger built to track student/employee logs, check-in timestamps, and generate monthly reports.',
     price: 199,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/AttendanceSystem/',
-    imageUrl: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-12-attendancesystem.webp',
   },
   {
     id: 'store-qr-scanner',
@@ -315,7 +315,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Utility app utilizing browser media devices to scan, decode, and open links embedded within QR codes instantly.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/QR%20Code%20Scanner/',
-    imageUrl: 'https://images.unsplash.com/photo-1595079676339-1534801ad6cf?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-101-qr-code-scanner.webp',
   },
   {
     id: 'store-mock-test',
@@ -323,7 +323,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Responsive educational portal featuring multiple-choice questions, automated timer thresholds, and grading summaries.',
     price: 249,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/OnlineMockTestSystem/',
-    imageUrl: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-88-onlinemocktestsystem.webp',
   },
   {
     id: 'store-screen-recorder',
@@ -339,7 +339,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Interactive clone of the viral word game Wordle, featuring key styling animations, stat analytics, and win streak counters.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Wordle_Clone/',
-    imageUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-147-wordle-clone.webp',
   },
   {
     id: 'store-typing-game',
@@ -347,7 +347,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Game UI measuring keystroke accuracy, word counts, and WPM speeds over customizable training periods.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Speed%20Typing%20Game/',
-    imageUrl: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-129-speed-typing-game.webp',
   },
   {
     id: 'store-watch-store',
@@ -355,7 +355,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Minimalist product showroom for luxury timepieces with dynamic sliding banners and custom cart integrations.',
     price: 249,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/watch-store/',
-    imageUrl: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-169-watch-store.webp',
   },
   {
     id: 'store-nebula-chat',
@@ -371,7 +371,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Academic visualizer charting operating system disk arm movements (FCFS, SCAN, SSTF) with responsive data grids.',
     price: 149,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/DiskSchedulingAlgorithms/',
-    imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-30-diskschedulingalgorithms.webp',
   },
   {
     id: 'store-linguistic',
@@ -379,7 +379,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Educational website offering interactive foreign language courses, clean student navigation, and signup forms.',
     price: 299,
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Linguistic%20Academy/',
-    imageUrl: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-63-linguistic-academy.webp',
   },
   {
     id: 'store-weather-app',
@@ -387,7 +387,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Real-time forecasting tool requesting open weather API statistics to display humidity, wind speeds, and temperature overlays.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Weather%20App/',
-    imageUrl: 'https://images.unsplash.com/photo-1592210454359-9043f067919b?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-142-weather-app.webp',
   },
   {
     id: 'store-todo-list',
@@ -395,7 +395,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Modern task organizer featuring category grouping, completion tracking, list sorting, and state memory.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/to-do-list/',
-    imageUrl: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-136-to-do-list.webp',
   },
   {
     id: 'store-password-gen',
@@ -403,7 +403,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Developer utility configuring cryptographic character sets to generate custom, crack-resistant keys.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Password%20Generator/',
-    imageUrl: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-84-password-generator.webp',
   },
   {
     id: 'store-analog-watch',
@@ -411,7 +411,7 @@ const fallbackStoreProjects: StoreProject[] = [
     description: 'Elegant CSS grid stopwatch and analog clock widget matching precise system time events.',
     price: 0, // FREE mini project
     demoUrl: 'https://aaryaninvincible.github.io/Projects/Analog%20Watch/',
-    imageUrl: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600&auto=format&fit=crop&q=60',
+    imageUrl: '/previews/ghp-2-analog-watch.webp',
   }
 ];
 
@@ -821,7 +821,7 @@ export const BuyProjectsPage: React.FC = () => {
           <span className="text-slate-400">Sort:</span>
           <select
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as any)}
+            onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
             className="bg-black/80 border border-white/10 rounded-lg px-3 py-1.5 text-light focus:outline-none focus:border-primary cursor-pointer font-mono"
           >
             <option value="default">Default</option>
@@ -848,7 +848,7 @@ export const BuyProjectsPage: React.FC = () => {
               <GlassCard key={product.id} className="flex flex-col h-full group overflow-hidden relative">
                 {/* Image / Screenshots Carousel */}
                 <div className="h-56 bg-white/[0.02] backdrop-blur-sm relative overflow-hidden flex items-center justify-center border-b border-white/10">
-                  <img src={allImages[currentIdx]} className="h-full w-full object-cover opacity-85 hover:scale-105 transition-all duration-500" alt={product.title} />
+                  <img loading="lazy" decoding="async" src={allImages[currentIdx]} className="h-full w-full object-contain opacity-85 hover:scale-105 transition-all duration-500" alt={product.title} />
                   
                   {isFree && (
                     <span className="absolute top-3 right-3 bg-emerald-500 text-black font-orbitron font-extrabold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full shadow-[0_0_12px_rgba(16,185,129,0.5)] z-10">

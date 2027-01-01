@@ -18,14 +18,15 @@ export const fetchGitHubProjects = async (): Promise<PortfolioProject[]> => {
   const repos = (await response.json()) as GitHubRepo[];
 
   return repos
-    .filter((repo) => !repo.fork)
+    .filter((repo) => !repo.fork && repo.name !== 'aaryaninvincible')
     .map((repo) => ({
       id: `github-${repo.id}`,
       title: repo.name.replace(/[-_]/g, ' '),
-      description: repo.description || 'Project details, demo media, and use case will be added soon.',
+      description: repo.description || 'Browse the project files and documentation on GitHub.',
       technologies: [repo.language, ...(repo.topics || [])].filter(Boolean) as string[],
       category: repo.language || 'Software',
-      demoUrl: repo.homepage || undefined,
+      repoUrl: 'https://github.com/aaryaninvincible/' + repo.name,
+      demoUrl: repo.homepage?.startsWith('https://') && !repo.homepage.startsWith('https://github.com/') ? repo.homepage : undefined,
       source: 'github',
       updatedAt: repo.updated_at,
     }));

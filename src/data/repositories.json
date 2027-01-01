@@ -1,0 +1,230 @@
+[
+  {
+    "id": "glassboard",
+    "name": "Glassboard",
+    "description": "Custom Android keyboard with multilingual layouts, text snippets and adjustable themes",
+    "language": "Kotlin"
+  },
+  {
+    "id": "scada-digital-twin",
+    "name": "physics-aware-scada-digital-twin"
+  },
+  {
+    "id": "portfolio",
+    "name": "Portfolio",
+    "description": "React and TypeScript portfolio with interactive demos, research projects and Firebase contact workflows",
+    "language": "TypeScript"
+  },
+  {
+    "id": "eventara-utsav-ai",
+    "name": "utsav-ai"
+  },
+  {
+    "id": "dsa-python",
+    "name": "Dsa-By-python"
+  },
+  {
+    "id": "aryan-island",
+    "name": "Aryan_Island",
+    "description": "C++20 desktop overlay for Windows 10 and 11 with an expandable glass panel",
+    "language": "C++"
+  },
+  {
+    "id": "whitemagiccamera",
+    "name": "WhiteMagicCamera",
+    "description": "Android camera with manual exposure controls, histograms and adjustable 3D LUT grading",
+    "language": "Kotlin"
+  },
+  {
+    "id": "droply",
+    "name": "Droply",
+    "description": "Android share-sheet companion for files, links and apps with nearby device discovery",
+    "language": "Kotlin"
+  },
+  {
+    "id": "cognirag-agent",
+    "name": "CogniRAG-Agent",
+    "description": "FastAPI document question answering with BM25, vector search, reciprocal rank fusion and agent traces",
+    "language": "Python"
+  },
+  {
+    "id": "livewallx",
+    "name": "Wallpaper_app"
+  },
+  {
+    "id": "tivi-streamer",
+    "name": "tivi-retro-streamer"
+  },
+  {
+    "id": "android-widget-suite",
+    "name": "widget-app"
+  },
+  {
+    "id": "sunflower-love-letter",
+    "name": "sunflower-love-letter"
+  },
+  {
+    "id": "romantic-birthday-wish",
+    "name": "romantic-birthday-wish"
+  },
+  {
+    "id": "sunflower-experience",
+    "name": "sunflower-showcase"
+  },
+  {
+    "id": "sashi-task-hub",
+    "name": "sashi-task-hub",
+    "description": "Team task management application with role-based access controls",
+    "language": "JavaScript"
+  },
+  {
+    "id": "proposal-website",
+    "name": "proposal-website",
+    "description": "Next.js proposal website with setup instructions and design notes",
+    "language": "TypeScript"
+  },
+  {
+    "id": "projects",
+    "name": "Projects",
+    "description": "Collection of web development projects and interface experiments",
+    "language": "Python"
+  },
+  {
+    "id": "prepforge-platform",
+    "name": "prepforge"
+  },
+  {
+    "id": "paste2plan",
+    "name": "paste2plan"
+  },
+  {
+    "id": "propossal-website",
+    "name": "Propossal-website",
+    "description": "Personal proposal website source and creative assets",
+    "language": "Software"
+  },
+  {
+    "id": "live-tv",
+    "name": "Live-Tv",
+    "description": "Node.js playlist proxy and browser player for authorized IPTV streams",
+    "language": "JavaScript"
+  },
+  {
+    "id": "nothing-dialer",
+    "name": "nothing_dialer"
+  },
+  {
+    "id": "parsa-birthday",
+    "name": "parsa-birthday",
+    "description": "Interactive birthday scrapbook with handcrafted illustrations and memories",
+    "language": "CSS"
+  },
+  {
+    "id": "lofi-coder",
+    "name": "lofi-coder-vscode"
+  },
+  {
+    "id": "new-folder",
+    "name": "New-folder",
+    "description": "Crafty Crow storefront assets, responsive banners and product listing templates",
+    "language": "Software"
+  },
+  {
+    "id": "liquid-glass-ui",
+    "name": "liquid-glass-ui"
+  },
+  {
+    "id": "fitness-rewired",
+    "name": "fitness-rewired-site"
+  },
+  {
+    "id": "chrome-coursera-assistant",
+    "name": "Chrome-Coursera-Extension"
+  },
+  {
+    "id": "birthday-memory-site",
+    "name": "birthday-memory-site"
+  },
+  {
+    "id": "cognodb-benchmark",
+    "name": "cognodb-benchmark",
+    "description": "Python benchmark suite for comparing CognoDB Cloud with other graph databases",
+    "language": "Python"
+  },
+  {
+    "id": "codesworld.exe",
+    "name": "codesworld.exe",
+    "description": "Static profile website with two HTML pages and a shared stylesheet",
+    "language": "HTML"
+  },
+  {
+    "id": "beatwave-music",
+    "name": "BeatWave"
+  },
+  {
+    "id": "aaryantube",
+    "name": "AaryanTube",
+    "description": "Native Android music player combining a local library with the YouTube Music catalog",
+    "language": "C++"
+  },
+  {
+    "id": "alfaz-lyrics",
+    "name": "alfaz-lyrics"
+  },
+  {
+    "id": "anurag-portfolio",
+    "name": "anurag-portfolio"
+  },
+  {
+    "id": "ai-removal",
+    "name": "ai-removal"
+  },
+  {
+    "id": "auto-rating-agent-ai",
+    "name": "Auto-rating-agent-ai",
+    "description": "Browser automation experiment for Google review workflows",
+    "language": "TypeScript"
+  },
+  {
+    "id": "dsa-project",
+    "name": "DSA_PROJECT",
+    "description": "Interactive sorting and tree visualizations with Python examples",
+    "language": "Python"
+  },
+  {
+    "id": "better-prompt",
+    "name": "better_prompt"
+  },
+  {
+    "id": "solarfiber-ai",
+    "name": "Optical-fibre-daylight-software"
+  },
+  {
+    "id": "pdf-project",
+    "name": "pdf-project",
+    "description": "PyMuPDF utility that groups certificate pages by paper ID and exports individual PDFs",
+    "language": "Python"
+  },
+  {
+    "id": "crop-sowing-backend-full",
+    "name": "crop_sowing_backend_full",
+    "description": "Streamlit farming dashboard for crop recommendations, risk estimates and sowing suitability",
+    "language": "Python"
+  },
+  {
+    "id": "faminas-african-american-restaurant",
+    "name": "faminas-african-american-restaurant"
+  },
+  {
+    "id": "fraudguard-ml-api",
+    "name": "FraudGuard-ML-API",
+    "description": "FastAPI service for machine learning fraud detection and transaction risk scoring",
+    "language": "Python"
+  },
+  {
+    "id": "ml-mini-proj",
+    "name": "ML-MINI-PROJ",
+    "description": "",
+    "language": "Software"
+  }
+]

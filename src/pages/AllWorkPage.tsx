@@ -1,129 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, ShoppingBag, Sparkles, ShieldCheck } from 'lucide-react';
+import { ExternalLink, Search, Github } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import { GlassCard } from '../components/GlassCard';
 import { fetchGitHubProjects } from '../lib/github';
 import { subscribeToProjects } from '../lib/realtime';
-import { mainBigProjects } from '../data/mainProjects';
-import { githubPagesProjects } from '../data/githubPagesProjects';
+import { buildCatalog } from '../data/catalog';
 import type { PortfolioProject } from '../types';
-
-const categoryThumbnails: Record<string, string> = {
-  'Games & Interactive': 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=60',
-  'Tools & Utilities': 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=60',
-  'Forms & Auth': 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&auto=format&fit=crop&q=60',
-  'UI & Animations': 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop&q=60',
-  'Portfolios & Sites': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=60',
-  'AI': 'https://images.unsplash.com/photo-1677442136019-21780efad99a?w=600&auto=format&fit=crop&q=60',
-  'AI/ML': 'https://images.unsplash.com/photo-1677442136019-21780efad99a?w=600&auto=format&fit=crop&q=60',
-  'Security': 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&auto=format&fit=crop&q=60',
-  'Web': 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&auto=format&fit=crop&q=60',
-  'IoT': 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=60',
-  'Clones & Apps': 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&auto=format&fit=crop&q=60',
-};
-
-const getProjectThumbnail = (project: PortfolioProject) => {
-  if (project.imageUrl) return project.imageUrl;
-  return categoryThumbnails[project.category || ''] || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=60';
-};
-
-const fallbackProjects: PortfolioProject[] = [
-  {
-    id: 'ai-based-cc',
-    title: 'AI Based Career Counseling (AI-Based-C-C)',
-    description: 'AI-driven student guidance and career roadmap platform featuring interactive aptitude tests, domain pathways, and institute dashboards.',
-    category: 'AI',
-    technologies: ['AI', 'JavaScript', 'HTML5', 'CSS3', 'Career Analytics'],
-    demoUrl: 'https://aaryaninvincible.github.io/AI-Based-C-C/',
-    imageUrl: '/thumbnails/ai_based_cc.png',
-  },
-  {
-    id: 'gesture-x',
-    title: 'GestureX — Real-Time Computer Vision & Meta SAM Suite',
-    description: 'Flagship spatial AI platform integrating 21-joint MediaPipe hand landmark tracking, zero-shot Meta SAM object segmentation, touchless air-mouse, and real-time inpainting canvas.',
-    category: 'AI/ML',
-    technologies: ['Meta SAM', 'MediaPipe', 'OpenCV', 'PyTorch', 'Python', 'Streamlit'],
-    demoUrl: '/demos/GestureX/index.html',
-    imageUrl: '/thumbnails/gesture_x.png',
-  },
-  {
-    id: 'research-paper-management-platform',
-    title: 'Research Paper Management Platform',
-    description: 'End-to-end intelligent research paper platform featuring PDF metadata extraction, semantic vector search, AI summarization, and peer review workflows.',
-    category: 'AI',
-    technologies: ['Next.js', 'NestJS', 'Prisma', 'TypeScript', 'PostgreSQL', 'AI'],
-    demoUrl: '/demos/research-paper-management-platform/index.html',
-    imageUrl: '/thumbnails/research_paper.png',
-  },
-  {
-    id: 'fitness-rewired',
-    title: 'Fitness Rewired',
-    description: 'A premium human performance ecosystem designed to transform how people move, think, and live.',
-    category: 'Web',
-    technologies: ['React', 'Vite', 'Tailwind', 'Framer Motion'],
-    demoUrl: 'https://fitness-rewired.vercel.app/',
-    imageUrl: '/fitness_demo.png',
-  },
-  {
-    id: 'e-challan-detector',
-    title: 'E-Challan Scam Detector',
-    description: 'Professional screening workflow for SMS, URL, and PDF challan evidence with explainable risk scoring.',
-    category: 'Security',
-    technologies: ['AI/ML', 'Python', 'React', 'Tailwind'],
-    demoUrl: 'https://challanchecker.vercel.app/',
-    imageUrl: '/echallan_demo.png',
-  },
-  {
-    id: 'synapse-ai',
-    title: 'Synapse AI',
-    description: 'Advanced AI voice and screen assistant designed to help with queries, screen-sharing, and real-time interactive tasks.',
-    category: 'AI',
-    technologies: ['React', 'Vite', 'Gemini API', 'AI'],
-    demoUrl: 'https://aaryan-synapse-ai.vercel.app/',
-    imageUrl: '/synapse_demo.png',
-  },
-  {
-    id: 'ambulance-booking',
-    title: 'Ambulance Booking System',
-    description: 'Emergency ambulance booking platform with booking workflow and admin-oriented management.',
-    category: 'Web',
-    technologies: ['PHP', 'SQL', 'JavaScript', 'SCSS'],
-    imageUrl: 'https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=600&auto=format&fit=crop&q=60',
-  },
-  {
-    id: 'smart-agriculture',
-    title: 'Smart Agriculture Device',
-    description: 'IoT agriculture monitoring system for real-time sensor data and automated control use cases.',
-    category: 'IoT',
-    technologies: ['IoT', 'Sensors', 'Dashboard'],
-    imageUrl: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=600&auto=format&fit=crop&q=60',
-  },
-  {
-    id: 'ai-career-counseling',
-    title: 'AI Career Counseling',
-    description: 'AI-powered student guidance concept using NLP and recommendation workflows.',
-    category: 'AI',
-    technologies: ['AI/ML', 'NLP', 'Python'],
-    imageUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop&q=60',
-  },
-];
-
-const ProjectViewsBadge = () => {
-  const [views, setViews] = useState(() => Math.floor(Math.random() * 500) + 50);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setViews(prev => prev + Math.floor(Math.random() * 3));
-    }, 5000 + Math.random() * 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold shrink-0 ml-auto">
-      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-      <span>{views.toLocaleString()} Live Views</span>
-    </div>
-  );
-};
 
 export const AllWorkPage: React.FC = () => {
   const [filter, setFilter] = useState('All');
@@ -138,122 +20,97 @@ export const AllWorkPage: React.FC = () => {
     return unsubscribe;
   }, []);
 
-  const projects = useMemo(() => {
-    const byId = new Map<string, PortfolioProject>();
-    // Priority: mainBigProjects FIRST, then adminProjects, then fallbackProjects, then githubProjects, then githubPagesProjects
-    mainBigProjects.forEach((project) => {
-      byId.set(project.id, project);
-    });
-    adminProjects.forEach((project) => {
-      byId.set(project.id, { ...byId.get(project.id), ...project });
-    });
-    fallbackProjects.forEach((project) => {
-      if (!byId.has(project.id)) {
-        byId.set(project.id, project);
-      }
-    });
-    githubProjects.forEach((project) => {
-      if (!byId.has(project.id)) {
-        byId.set(project.id, project);
-      }
-    });
-    githubPagesProjects.forEach((project) => {
-      if (!byId.has(project.id)) {
-        byId.set(project.id, project);
-      }
-    });
-    return Array.from(byId.values());
-  }, [adminProjects, githubProjects]);
+  const projects = useMemo(() => buildCatalog(adminProjects, githubProjects), [adminProjects, githubProjects]);
 
-  const categories = ['All', ...Array.from(new Set(projects.map((project) => project.category || 'Software')))].sort();
-  const filtered = filter === 'All' ? projects : projects.filter((project) => project.category === filter);
+
+  const [params] = useSearchParams();
+  const [query, setQuery] = useState(params.get('q') || '');
+  const [liveOnly, setLiveOnly] = useState(false);
+  const [limit, setLimit] = useState(12);
+  useEffect(() => {
+    setQuery(params.get('q') || '');
+    setFilter('All');
+    setLiveOnly(false);
+    setLimit(12);
+  }, [params]);
+
+  const categories = Array.from(new Set(projects.map(project => project.category || 'Software'))).sort();
+  const term = query.trim().toLowerCase();
+  const filtered = projects.filter(project =>
+    (filter === 'All' || (project.category || 'Software') === filter) &&
+    (!liveOnly || project.demoUrl) &&
+    [project.title, project.category, ...project.technologies, project.description]
+      .join(' ').toLowerCase().includes(term)
+  );
 
   return (
-    <div className="pt-32 pb-32 px-6 max-w-7xl mx-auto space-y-16">
-      <div className="text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs sm:text-sm font-mono shadow-[0_0_15px_rgba(16,185,129,0.15)]">
-          <ShieldCheck size={16} className="text-emerald-400" />
-          <span>Proprietary IP Protection: Source Code Safeguarded Against Scraping &amp; Theft</span>
-        </div>
-        <span className="section-kicker">All projects</span>
-        <h1 className="text-5xl font-orbitron font-black text-light">
+    <div className="pt-32 pb-32 px-5 max-w-7xl mx-auto space-y-8">
+      <header className="space-y-3">
+        <span className="section-kicker">Selected systems &amp; experiments</span>
+        <h1 className="text-4xl sm:text-6xl font-orbitron font-black text-light">
           Project <span className="text-gradient">Gallery</span>
         </h1>
-        <p className="text-xl text-slate-300 font-mono max-w-3xl mx-auto">
-          Explore full-stack software systems, cyber-physical digital twins, AI models, and interactive tools. Source codebases are proprietary and protected; licensing and custom enterprise deployments available.
-        </p>
+        <p className="text-slate-300">{projects.length} projects across AI, mobile, security and the web</p>
+      </header>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <label className="relative flex-1">
+          <Search className="absolute left-4 top-4 text-slate-400" size={18} />
+          <input type="search" aria-label="Search projects" placeholder="Search projects or technologies"
+            className="w-full h-12 rounded-xl pl-11 pr-3 bg-white/5 border border-white/15 text-light focus:border-primary"
+            value={query} onChange={event => { setQuery(event.target.value); setLimit(12); }} />
+        </label>
+        <select aria-label="Category" value={filter} onChange={event => { setFilter(event.target.value); setLimit(12); }}
+          className="h-12 rounded-xl px-4 bg-dark text-light border border-white/15 sm:max-w-64">
+          <option value="All">All categories</option>
+          {categories.map(category => <option key={category}>{category}</option>)}
+        </select>
+        <button aria-pressed={liveOnly} onClick={() => { setLiveOnly(!liveOnly); setLimit(12); }}
+          className="h-12 rounded-xl px-5 border border-white/15 text-light aria-pressed:bg-primary aria-pressed:text-black">
+          Live demos only
+        </button>
       </div>
-
-      <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
-        {categories.map((category) => (
-          <button
-            key={category}
-            onClick={() => setFilter(category)}
-            className={`px-4 sm:px-5 py-2 rounded-full font-sans text-xs sm:text-sm font-medium transition-all ${
-              filter === category ? 'liquid-glass-capsule text-white border-primary shadow-[0_0_20px_rgba(255,115,0,0.35)]' : 'glass-pill text-slate-300 hover:text-white hover:border-white/30'
-            }`}
-          >
-            {category}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filtered.map((project) => (
-          <GlassCard key={project.id} className="group flex flex-col h-full overflow-hidden hover:border-primary/50 hover:shadow-[0_0_25px_rgba(255,115,0,0.15)] transition-all duration-300">
-            <div className="h-52 overflow-hidden relative border-b border-white/10 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center">
+      <p role="status" className="font-mono text-sm text-slate-300">
+        {filtered.length ? `Showing ${Math.min(limit, filtered.length)} of ${filtered.length} projects` : 'No matches. Try another keyword or clear the filters.'}
+      </p>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filtered.slice(0, limit).map(project => (
+          <GlassCard key={project.id} disableTilt className="group min-w-0 flex flex-col overflow-hidden hover:border-primary/50">
+            <div className="aspect-[8/5] overflow-hidden bg-gradient-to-br from-primary/15 via-dark to-secondary/15 grid place-items-center">
               {project.videoUrl ? (
-                <video src={project.videoUrl} className="h-full w-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" autoPlay muted loop playsInline />
+                <video src={project.videoUrl} className="h-full w-full object-contain" controls playsInline preload="none" />
+              ) : project.imageUrl ? (
+                <img src={project.imageUrl} width={960} height={600} loading="lazy" decoding="async" alt={project.title}
+                  className="w-full h-full object-contain motion-safe:group-hover:scale-105 transition-transform duration-500" />
               ) : (
-                <img src={getProjectThumbnail(project)} className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt={project.title} />
-              )}
-              <span className="absolute top-4 left-4 text-xs font-mono font-bold text-light bg-dark/80 px-3 py-1 rounded-full border border-white/10 backdrop-blur-md">
-                {project.source === 'github' ? 'GitHub Live' : project.category}
-              </span>
-              {project.badge && (
-                <div className="absolute top-4 right-4 bg-black/85 backdrop-blur-md px-3 py-1 rounded-full border border-primary/40 text-primary text-[11px] font-mono font-bold shadow-lg flex items-center gap-1.5">
-                  <Sparkles size={12} className="text-secondary" />
-                  <span>{project.badge}</span>
-                </div>
+                <span className="font-orbitron text-3xl font-bold text-gradient">{project.technologies[0] || project.category}</span>
               )}
             </div>
-            <div className="p-6 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 className="font-display font-bold text-xl text-primary capitalize group-hover:text-white transition-colors">{project.title}</h3>
-                {project.highlights && (
-                  <div className="mt-2 mb-2 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs flex items-center gap-1.5 truncate">
-                    <span className="truncate">⚡ {project.highlights}</span>
-                  </div>
-                )}
-                <p className="font-sans text-sm text-slate-300 leading-relaxed mt-3 line-clamp-3">{project.description}</p>
+            <div className="flex flex-col flex-1 p-5 gap-3">
+              <span className="text-xs font-mono uppercase tracking-widest text-secondary">{project.category}</span>
+              <h2 className="text-xl text-light font-bold break-words">{project.title}</h2>
+              <p className="text-sm text-slate-300 leading-relaxed line-clamp-3">{project.description}</p>
+              <div className="flex flex-wrap gap-2 mt-auto pt-2">
+                {project.technologies.slice(0, 3).map(tech => (
+                  <span key={tech} className="bg-white/5 text-slate-300 px-2 py-1 rounded text-xs font-mono">{tech}</span>
+                ))}
               </div>
-              <div>
-                <div className="flex flex-wrap gap-2 mt-5">
-                  {project.technologies.slice(0, 6).map((tech) => (
-                    <span key={tech} className="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-mono">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-3 mt-6 items-center pt-3 border-t border-white/5">
-                  {project.demoUrl && (!project.demoUrl.includes('github.com') || project.demoUrl.includes('.github.io')) && (
-                    <a href={project.demoUrl} target="_blank" rel="noreferrer" className="text-sm font-bold text-light hover:text-primary inline-flex items-center gap-1 transition-colors">
-                      Demo <ExternalLink size={14} />
-                    </a>
-                  )}
-                  <span className="text-sm font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 shadow-[0_0_10px_rgba(16,185,129,0.12)] cursor-default select-none" title="Source code is protected by proprietary IP security against unauthorized duplication">
-                    <ShieldCheck size={14} className="text-emerald-400" /> Source Protected
-                  </span>
-                  <a href={`/buy-projects?select=${encodeURIComponent(project.id)}`} className="text-sm font-bold text-accent hover:text-white inline-flex items-center gap-1 transition-colors">
-                    Buy Project <ShoppingBag size={14} />
-                  </a>
-                  <ProjectViewsBadge />
-                </div>
+              <div className="flex gap-5 border-t border-white/10 pt-4 text-sm font-bold">
+                {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-primary hover:underline">Live demo <ExternalLink size={15} /></a>}
+                {project.repoUrl ? (
+                  <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-light hover:underline"><Github size={15} /> GitHub</a>
+                ) : !project.id.startsWith('ghp-') && (
+                  <a href={`/buy-projects?select=${encodeURIComponent(project.id)}`} className="text-light hover:underline">Buy project</a>
+                )}
               </div>
             </div>
           </GlassCard>
         ))}
       </div>
+      {limit < filtered.length && (
+        <button onClick={() => setLimit(limit + 12)} className="block mx-auto glass px-8 py-3 rounded-xl text-primary font-bold">
+          Show more projects
+        </button>
+      )}
     </div>
   );
 };

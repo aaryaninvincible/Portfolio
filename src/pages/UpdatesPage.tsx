@@ -17,6 +17,15 @@ type GitHubEvent = {
 
 const STATIC_UPDATES = [
   {
+    id: 5,
+    type: 'project',
+    title: 'Glassboard, Aryan Island and new project demos',
+    date: 'January 2027',
+    content: 'Explore my Android keyboard, Windows desktop overlay and document search tools. Search the gallery by technology or filter for projects with a live demo.',
+    tags: ['Android', 'Windows', 'AI', 'Web'],
+    links: [{ text: 'Explore projects', url: '/all-work', type: 'primary' }],
+  },
+  {
     id: 1,
     type: 'project',
     title: 'Portfolio upgraded with Firebase admin workflows',

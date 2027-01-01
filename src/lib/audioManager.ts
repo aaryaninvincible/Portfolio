@@ -42,7 +42,7 @@ export const PLAYLIST: Track[] = [
 type AudioListener = () => void;
 
 class AudioManager {
-  private isPlaying: boolean = true;
+  private isPlaying: boolean = false;
   private currentTrackIndex: number = 0;
   private volume: number = 20;
   private isSeaViewActive: boolean = false;

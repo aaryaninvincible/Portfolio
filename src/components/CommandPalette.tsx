@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Terminal, Download, Music, ExternalLink, Gamepad2, Sparkles, X, Code, FolderGit2, Mail } from 'lucide-react';
+import { buildCatalog } from '../data/catalog';
 import { audioManager } from '../lib/audioManager';
 
 interface CommandPaletteProps {
@@ -56,27 +57,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       category: 'Navigation',
       icon: <FolderGit2 size={16} className="text-accent" />,
       action: () => { navigate('/all-work'); onClose(); }
-    },
-    {
-      id: 'proj-better-prompt',
-      title: 'Better Prompt — Prompt Engineering Suite',
-      category: 'Projects',
-      icon: <Code size={16} className="text-primary" />,
-      action: () => { navigate('/#projects'); onClose(); }
-    },
-    {
-      id: 'proj-prepforge',
-      title: 'PrepForge — Technical Placement SaaS',
-      category: 'Projects',
-      icon: <Sparkles size={16} className="text-accent" />,
-      action: () => { navigate('/#projects'); onClose(); }
-    },
-    {
-      id: 'proj-nothing-dialer',
-      title: 'Nothing Dialer — Minimalist Android App',
-      category: 'Projects',
-      icon: <ExternalLink size={16} className="text-secondary" />,
-      action: () => { navigate('/#projects'); onClose(); }
     },
     {
       id: 'nav-arcade',
@@ -144,6 +124,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       action: () => { window.open('https://youtube/@aryaninvincible78', '_blank'); onClose(); }
     }
   ];
+
+  if (query.trim()) {
+    for (const project of buildCatalog([], [])) {
+      if (!project.title.toLowerCase().includes(query.trim().toLowerCase())) continue;
+      commands.push({
+        id: 'project-' + project.id,
+        title: project.title,
+        category: 'Projects',
+        icon: <Code size={16} className="text-primary" />,
+        action: () => {
+          navigate('/all-work?q=' + encodeURIComponent(project.title));
+          onClose();
+        },
+      });
+    }
+  }
 
   const filteredCommands = commands.filter(c => 
     c.title.toLowerCase().includes(query.toLowerCase()) || 

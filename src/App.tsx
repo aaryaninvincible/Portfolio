@@ -10,13 +10,14 @@ import { ScrollControls } from './components/ScrollControls';
 import { SplashLoader } from './components/SplashLoader';
 
 import { HomePage } from './pages/HomePage';
-import { UpdatesPage } from './pages/UpdatesPage';
-import { BuyProjectsPage } from './pages/BuyProjectsPage';
-import { AllWorkPage } from './pages/AllWorkPage';
-import { AdminPage } from './pages/AdminPage';
-import { ResumePage } from './pages/ResumePage';
-import { CertificationsPage } from './pages/CertificationsPage';
-import { ContactPage } from './pages/ContactPage';
+const PythonDsaPage = React.lazy(() => import('./pages/PythonDsaPage').then(module => ({ default: module.PythonDsaPage })));
+const UpdatesPage = React.lazy(() => import('./pages/UpdatesPage').then(module => ({ default: module.UpdatesPage })));
+const BuyProjectsPage = React.lazy(() => import('./pages/BuyProjectsPage').then(module => ({ default: module.BuyProjectsPage })));
+const AllWorkPage = React.lazy(() => import('./pages/AllWorkPage').then(module => ({ default: module.AllWorkPage })));
+const AdminPage = React.lazy(() => import('./pages/AdminPage').then(module => ({ default: module.AdminPage })));
+const ResumePage = React.lazy(() => import('./pages/ResumePage').then(module => ({ default: module.ResumePage })));
+const CertificationsPage = React.lazy(() => import('./pages/CertificationsPage').then(module => ({ default: module.CertificationsPage })));
+const ContactPage = React.lazy(() => import('./pages/ContactPage').then(module => ({ default: module.ContactPage })));
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -50,43 +51,21 @@ const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) =
   );
 };
 
-// ─── Fullscreen alert banner (Apple Dynamic Island style toast) ───────────────────
-const FullscreenAlert: React.FC = () => {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(false), 4500);
-    return () => clearTimeout(t);
-  }, []);
-
-  if (!visible) return null;
-  return (
-    <div className="fixed top-16 sm:top-20 inset-x-3 sm:inset-x-auto sm:right-6 sm:max-w-md z-[55] flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl glass-elevated border border-primary/40 text-white font-mono text-xs font-semibold shadow-[0_12px_35px_rgba(255,115,0,0.25)] animate-in fade-in slide-in-from-top-4 duration-300">
-      <span className="flex items-center gap-2">
-        <span className="text-base animate-pulse">🔊</span>
-        <span>For best experience — unmute audio &amp; explore live!</span>
-      </span>
-      <button
-        onClick={() => setVisible(false)}
-        className="ml-auto shrink-0 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-all text-xs"
-        aria-label="Dismiss"
-      >✕</button>
-    </div>
-  );
-};
-
 // ─── Music widget with volume & playlist integration ─────────────────────────
 import { audioManager } from './lib/audioManager';
 
 const MusicWidget: React.FC = () => {
   const [audioState, setAudioState] = useState(audioManager.getState());
+  const [hasPlayed, setHasPlayed] = useState(audioState.isPlaying);
   const [showVolume, setShowVolume] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const iframeRef = React.useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     return audioManager.subscribe(() => {
-      setAudioState(audioManager.getState());
+      const state = audioManager.getState();
+      if (state.isPlaying) setHasPlayed(true);
+      setAudioState(state);
     });
   }, []);
 
@@ -101,25 +80,6 @@ const MusicWidget: React.FC = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const forcePlayOnInteraction = () => {
-      if (!audioState.isPlaying) {
-        audioManager.setIsPlaying(true);
-      }
-      window.removeEventListener('click', forcePlayOnInteraction);
-      window.removeEventListener('keydown', forcePlayOnInteraction);
-      window.removeEventListener('touchstart', forcePlayOnInteraction);
-    };
-    window.addEventListener('click', forcePlayOnInteraction, { once: true });
-    window.addEventListener('keydown', forcePlayOnInteraction, { once: true });
-    window.addEventListener('touchstart', forcePlayOnInteraction, { once: true });
-    return () => {
-      window.removeEventListener('click', forcePlayOnInteraction);
-      window.removeEventListener('keydown', forcePlayOnInteraction);
-      window.removeEventListener('touchstart', forcePlayOnInteraction);
-    };
   }, []);
 
   const setYtVolume = (v: number) => {
@@ -215,16 +175,16 @@ const MusicWidget: React.FC = () => {
       )}
 
       {/* Hidden YouTube audio player - Kept mounted to preserve playback position seamlessly */}
-      <iframe
+      {hasPlayed && <iframe
         ref={iframeRef}
         key={currentTrack.youtubeId}
-        src={`https://www.youtube.com/embed/${currentTrack.youtubeId}?enablejsapi=1&autoplay=1&loop=1&playlist=${currentTrack.youtubeId}&volume=${volume}`}
+        src={`https://www.youtube.com/embed/${currentTrack.youtubeId}?enablejsapi=1&autoplay=1&loop=1&playlist=${currentTrack.youtubeId}`}
         allow="autoplay"
         className="hidden w-0 h-0 absolute pointer-events-none"
         title="Background Music Player"
         frameBorder="0"
         onLoad={() => setTimeout(() => setYtVolume(volume), 1500)}
-      />
+      />}
     </div>
   );
 };
@@ -247,22 +207,24 @@ const AppContent: React.FC = () => {
   return (
     <>
       <ScrollToTop />
-      <FullscreenAlert />
       <SplashLoader />
       <ParticleBackground />
       <Navbar onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} onOpenTerminal={() => setIsTerminalOpen(true)} />
       <main className="min-h-screen z-10 relative">
         <PageTransition>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/resume" element={<ResumePage />} />
-            <Route path="/updates" element={<UpdatesPage />} />
-            <Route path="/buy-projects" element={<BuyProjectsPage />} />
-            <Route path="/all-work" element={<AllWorkPage />} />
-            <Route path="/admin" element={<AdminPage />} />
-            <Route path="/certifications" element={<CertificationsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-          </Routes>
+          <React.Suspense fallback={<div role="status" className="pt-32 text-center">Loading…</div>}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/resume" element={<ResumePage />} />
+              <Route path="/updates" element={<UpdatesPage />} />
+              <Route path="/buy-projects" element={<BuyProjectsPage />} />
+              <Route path="/python-dsa" element={<PythonDsaPage />} />
+              <Route path="/all-work" element={<AllWorkPage />} />
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/certifications" element={<CertificationsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+            </Routes>
+          </React.Suspense>
         </PageTransition>
       </main>
       <SeaFooter />

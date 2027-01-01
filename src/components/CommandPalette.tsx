@@ -6,6 +6,7 @@ import { audioManager } from '../lib/audioManager';
 
 interface CommandPaletteProps {
   isOpen: boolean;
+  onOpen: () => void;
   onClose: () => void;
   onOpenTerminal: () => void;
 }
@@ -18,18 +19,18 @@ interface CommandItem {
   action: () => void;
 }
 
-export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onOpenTerminal }) => {
+export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, onClose, onOpenTerminal }) => {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (isOpen) onClose();
         else {
           setQuery('');
-          // open triggered from parent
+          onOpen();
         }
       }
       if (e.key === 'Escape' && isOpen) {
@@ -39,7 +40,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onOpen, onClose]);
 
   if (!isOpen) return null;
 

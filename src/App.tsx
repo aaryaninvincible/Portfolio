@@ -236,6 +236,7 @@ const AppContent: React.FC = () => {
       {/* Cyber Command Palette Modal */}
       <CommandPalette
         isOpen={isCommandPaletteOpen}
+        onOpen={() => setIsCommandPaletteOpen(true)}
         onClose={() => setIsCommandPaletteOpen(false)}
         onOpenTerminal={() => setIsTerminalOpen(true)}
       />

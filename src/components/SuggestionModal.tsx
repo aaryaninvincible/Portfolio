@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Star, MessageSquarePlus, X, CheckCircle, Sparkles } from 'lucide-react';
 import { submitUserFeedback } from '../lib/realtime';
 
@@ -11,21 +11,7 @@ export const SuggestionModal: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   
-  useEffect(() => {
-    // Check if user already submitted feedback in this session or dismissed
-    const hasResponded = localStorage.getItem('portfolio-feedback-submitted');
-    if (!hasResponded) {
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 7000); // Trigger popup after 7 seconds
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  const handleDismiss = () => {
-    setIsOpen(false);
-    localStorage.setItem('portfolio-feedback-submitted', 'dismissed');
-  };
+  const handleDismiss = () => setIsOpen(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +25,6 @@ export const SuggestionModal: React.FC = () => {
         suggestion: suggestion.trim(),
       });
       setIsSubmitted(true);
-      localStorage.setItem('portfolio-feedback-submitted', 'true');
       setTimeout(() => {
         setIsOpen(false);
       }, 2500);
@@ -50,10 +35,15 @@ export const SuggestionModal: React.FC = () => {
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen) return (
+    <button type="button" onClick={() => setIsOpen(true)} disabled={isSubmitted}
+      className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-primary">
+      <MessageSquarePlus size={16} /> {isSubmitted ? 'Feedback sent' : 'Leave feedback'}
+    </button>
+  );
 
   return (
-    <div className="fixed bottom-5 right-5 z-[9999] w-full max-w-sm px-4">
+    <div className="fixed bottom-5 right-0 sm:right-5 z-[9999] w-full max-w-sm max-h-[90svh] overflow-y-auto px-4">
       <div className="glass border border-white/20 p-5 rounded-2xl shadow-[0_0_40px_rgba(255,115,0,0.3)] bg-black/90 relative overflow-hidden animate-in slide-in-from-bottom duration-300">
         <button
           onClick={handleDismiss}

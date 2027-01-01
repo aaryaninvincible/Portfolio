@@ -20,14 +20,32 @@ const CertificationsPage = React.lazy(() => import('./pages/CertificationsPage')
 const ContactPage = React.lazy(() => import('./pages/ContactPage').then(module => ({ default: module.ContactPage })));
 
 const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash === '#moonlight' || hash === '#ocean') {
+      const ocean = document.getElementById('ocean');
+      const align = () => ocean?.scrollIntoView({ behavior: 'instant' });
+      // Keep the anchor in view while lazy pages above the ocean finish layout.
+      const observer = new ResizeObserver(align);
+      observer.observe(document.body);
+      const stop = () => observer.disconnect();
+      const timer = setTimeout(stop, 5000);
+      window.addEventListener('wheel', stop, { once: true });
+      window.addEventListener('touchstart', stop, { once: true });
+      align();
+      return () => {
+        clearTimeout(timer);
+        stop();
+        window.removeEventListener('wheel', stop);
+        window.removeEventListener('touchstart', stop);
+      };
+    }
     // Ensure every page transition resets scroll position to top
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 };
@@ -227,10 +245,13 @@ const AppContent: React.FC = () => {
           </React.Suspense>
         </PageTransition>
       </main>
+      <div className="relative z-20 flex items-center justify-center gap-6 border-t border-white/10 bg-black py-6">
+        <SuggestionModal />
+        <a href="#ocean" className="text-sm font-medium text-primary hover:underline">Explore ocean ↓</a>
+      </div>
       <SeaFooter />
       <ScrollControls />
       <MusicWidget />
-      <SuggestionModal />
       <SecurityShield />
 
       {/* Cyber Command Palette Modal */}

@@ -1,9 +1,11 @@
-import { ExternalLink, Github, Layers, ShoppingBag } from 'lucide-react';
+import { Bookmark, ExternalLink, Github, Layers, ShoppingBag } from 'lucide-react';
 import type { PortfolioProject } from '../types';
 import { GlassCard } from './GlassCard';
 
 type ProjectCardProps = {
   project: PortfolioProject;
+  saved?: boolean;
+  onSave?: () => void;
   onDetails?: (project: PortfolioProject) => void;
 };
 
@@ -14,7 +16,7 @@ const summaries: Record<string, [string, string]> = {
   'solarfiber-ai': ['SolarFiber AI', 'Models how optical fibres deliver daylight inside buildings and adapts lighting to demand.'],
 };
 
-export function ProjectCard({ project, onDetails }: ProjectCardProps) {
+export function ProjectCard({ project, onDetails, saved, onSave }: ProjectCardProps) {
   const Heading = onDetails ? 'h3' : 'h2';
   const [title, description] = summaries[project.id] ?? [
     project.title.split(/ [—–-] /)[0],
@@ -39,6 +41,13 @@ export function ProjectCard({ project, onDetails }: ProjectCardProps) {
       <div className="min-w-0 p-5 flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2 h-7">
           <span className="truncate text-xs uppercase tracking-widest font-mono text-secondary" title={project.category}>{project.category}</span>
+          {onSave && (
+            <button type="button" onClick={onSave} aria-pressed={saved} aria-label={`Save ${title}`}
+              title={saved ? 'Remove from saved' : 'Save project'}
+              className="shrink-0 p-2 -mr-2 text-slate-300 hover:text-primary aria-pressed:text-primary">
+              <Bookmark size={18} fill={saved ? 'currentColor' : 'none'} />
+            </button>
+          )}
           {onDetails && (
             <button type="button" onClick={() => onDetails(project)} aria-label={`Deep specs for ${title}`}
               className="shrink-0 flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-xs font-semibold text-light hover:border-primary">

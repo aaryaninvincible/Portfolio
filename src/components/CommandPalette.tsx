@@ -60,6 +60,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
       action: () => { navigate('/all-work'); onClose(); }
     },
     {
+      id: 'nav-ocean',
+      title: 'Ocean · Moon phases, weather and daylight',
+      category: 'Navigation',
+      icon: <Sparkles size={16} className="text-secondary" />,
+      action: () => { onClose(); document.getElementById('ocean')?.scrollIntoView(); }
+    },
+    {
       id: 'nav-arcade',
       title: 'Play Retro Arcade Games',
       category: 'Navigation',

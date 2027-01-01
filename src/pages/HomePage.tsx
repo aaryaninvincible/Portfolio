@@ -7,23 +7,20 @@ import {
   ChevronUp,
   Download,
   ExternalLink,
-  FileSpreadsheet,
   FileText,
   Github,
   Instagram,
-  Languages,
-  Layers,
   Linkedin,
   Mail,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   Trophy,
-  Utensils,
   X,
   Activity,
   Youtube,
 } from 'lucide-react';
+import { ProjectCard } from '../components/ProjectCard';
 import { GlassCard } from '../components/GlassCard';
 import { InteractiveWidgets } from '../components/InteractiveWidgets';
 import { MiniGames } from '../components/MiniGames';
@@ -54,16 +51,6 @@ const projectCategories = [
   'Computer Vision',
   'Full Stack & Mobile',
 ];
-
-const ProjectIcon = ({ index }: { index: number }) => {
-  const icons = [
-    <FileSpreadsheet className="h-12 w-12 text-primary" />,
-    <Utensils className="h-12 w-12 text-primary" />,
-    <Languages className="h-12 w-12 text-primary" />,
-    <Bot className="h-12 w-12 text-primary" />,
-  ];
-  return icons[index % icons.length];
-};
 
 export const HomePage: React.FC = () => {
   const [adminProjects, setAdminProjects] = useState<PortfolioProject[]>([]);
@@ -727,80 +714,8 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {displayedProjects.map((project, index) => (
-            <GlassCard key={project.id} className="group flex flex-col h-full overflow-hidden hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,115,0,0.15)] transition-all duration-300">
-              <div className="aspect-[8/5] bg-white/[0.02] backdrop-blur-sm relative overflow-hidden flex items-center justify-center border-b border-white/10">
-                {project.videoUrl ? (
-                  <video src={project.videoUrl} className="h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" autoPlay muted loop playsInline />
-                ) : project.imageUrl ? (
-                  <img src={project.imageUrl} className="h-full w-full object-contain motion-safe:group-hover:scale-105 transition-transform duration-500" decoding="async" alt={project.title} loading="lazy" />
-                ) : (
-                  <ProjectIcon index={index} />
-                )}
-                {project.badge && (
-                  <div className="absolute top-3 right-3 bg-black/85 backdrop-blur-md px-3 py-1 rounded-full border border-primary/40 text-primary text-[11px] font-mono font-bold shadow-lg flex items-center gap-1.5">
-                    <Sparkles size={12} className="text-secondary" />
-                    <span>{project.badge}</span>
-                  </div>
-                )}
-              </div>
-              <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-bold text-secondary uppercase tracking-widest font-mono">{project.category}</span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedSpecProject(project)}
-                      className="px-2.5 py-1 rounded-full liquid-glass-capsule text-[11px] font-sans font-semibold text-primary hover:text-white transition-all flex items-center gap-1 shrink-0"
-                      title="Open Deep Architecture & Telemetry Specs"
-                    >
-                      <Layers size={12} />
-                      <span>Deep Specs</span>
-                    </button>
-                  </div>
-
-                  <h3 className="font-display text-lg sm:text-xl text-primary font-bold group-hover:text-white transition-colors line-clamp-2 mb-2">
-                    {project.title}
-                  </h3>
-
-                  {project.highlights && (
-                    <div className="mb-3 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs flex items-center gap-1.5 truncate">
-                      <span className="truncate">⚡ {project.highlights}</span>
-                    </div>
-                  )}
-
-                  {/* Clean 2-line summary preventing giant text walls on homepage */}
-                  <p className="text-slate-300 text-xs sm:text-sm mb-4 font-sans leading-relaxed line-clamp-2">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div>
-                  <div className="flex gap-1.5 sm:gap-2 flex-wrap mb-4">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <span key={tech} className="bg-primary/10 text-primary px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono border border-primary/20">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap gap-2.5 sm:gap-3 items-center pt-3 border-t border-white/5">
-                    {project.demoUrl && (!project.demoUrl.includes('github.com') || project.demoUrl.includes('.github.io')) && (
-                      <a href={project.demoUrl} target="_blank" rel="noreferrer" className="text-xs sm:text-sm font-bold text-light hover:text-primary inline-flex items-center gap-1 transition-colors">
-                        Demo <ExternalLink size={13} />
-                      </a>
-                    )}
-                    {project.repoUrl ? (
-                      <a href={project.repoUrl} target="_blank" rel="noreferrer" className="text-sm font-bold text-secondary hover:underline">GitHub ↗</a>
-                    ) : (
-                      <a href={`/buy-projects?select=${encodeURIComponent(project.id)}`} className="text-sm font-bold text-accent inline-flex items-center gap-1">
-                        Buy Project <ShoppingBag size={13} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </GlassCard>
+          {displayedProjects.map(project => (
+            <ProjectCard key={project.id} project={project} onDetails={setSelectedSpecProject} />
           ))}
         </div>
 

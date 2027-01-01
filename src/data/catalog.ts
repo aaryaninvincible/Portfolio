@@ -38,7 +38,6 @@ const demos: Record<string, string> = {
   'sunflower-experience': 'https://sunflower-showcase.vercel.app',
   'anything-downloader': 'https://anything-downloader.vercel.app',
   'parsa-birthday': 'https://parsa-birthday.vercel.app',
-  portfolio: 'https://aaryaninvincible-portfolio.vercel.app',
 };
 
 const images = new Set<string>(previews);
@@ -66,7 +65,12 @@ export function buildCatalog(admin: PortfolioProject[], github: PortfolioProject
   for (const project of admin) {
     projects.set(project.id, { ...projects.get(project.id), ...project });
   }
-  return Array.from(projects.values(), project => ({
+  // The site indexes its own GitHub account. Keep the host repo out of every view.
+  return Array.from(projects.values()).filter(project =>
+    project.id !== 'portfolio' &&
+    project.repoUrl?.replace(/\/$/, '').toLowerCase() !== 'https://github.com/aaryaninvincible/portfolio' &&
+    project.demoUrl?.replace(/\/$/, '') !== 'https://aaryaninvincible-portfolio.vercel.app'
+  ).map(project => ({
     ...project,
     demoUrl: demos[project.id] || project.demoUrl,
     imageUrl: images.has(project.id) ? '/previews/' + project.id + '.webp' : project.imageUrl,

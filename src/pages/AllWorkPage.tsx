@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Search, Github } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import { GlassCard } from '../components/GlassCard';
+import { ProjectCard } from '../components/ProjectCard';
 import { fetchGitHubProjects } from '../lib/github';
 import { subscribeToProjects } from '../lib/realtime';
 import { buildCatalog } from '../data/catalog';
@@ -74,36 +74,7 @@ export const AllWorkPage: React.FC = () => {
       </p>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.slice(0, limit).map(project => (
-          <GlassCard key={project.id} disableTilt className="group min-w-0 flex flex-col overflow-hidden hover:border-primary/50">
-            <div className="aspect-[8/5] overflow-hidden bg-gradient-to-br from-primary/15 via-dark to-secondary/15 grid place-items-center">
-              {project.videoUrl ? (
-                <video src={project.videoUrl} className="h-full w-full object-contain" controls playsInline preload="none" />
-              ) : project.imageUrl ? (
-                <img src={project.imageUrl} width={960} height={600} loading="lazy" decoding="async" alt={project.title}
-                  className="w-full h-full object-contain motion-safe:group-hover:scale-105 transition-transform duration-500" />
-              ) : (
-                <span className="font-orbitron text-3xl font-bold text-gradient">{project.technologies[0] || project.category}</span>
-              )}
-            </div>
-            <div className="flex flex-col flex-1 p-5 gap-3">
-              <span className="text-xs font-mono uppercase tracking-widest text-secondary">{project.category}</span>
-              <h2 className="text-xl text-light font-bold break-words">{project.title}</h2>
-              <p className="text-sm text-slate-300 leading-relaxed line-clamp-3">{project.description}</p>
-              <div className="flex flex-wrap gap-2 mt-auto pt-2">
-                {project.technologies.slice(0, 3).map(tech => (
-                  <span key={tech} className="bg-white/5 text-slate-300 px-2 py-1 rounded text-xs font-mono">{tech}</span>
-                ))}
-              </div>
-              <div className="flex gap-5 border-t border-white/10 pt-4 text-sm font-bold">
-                {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-primary hover:underline">Live demo <ExternalLink size={15} /></a>}
-                {project.repoUrl ? (
-                  <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-light hover:underline"><Github size={15} /> GitHub</a>
-                ) : !project.id.startsWith('ghp-') && (
-                  <a href={`/buy-projects?select=${encodeURIComponent(project.id)}`} className="text-light hover:underline">Buy project</a>
-                )}
-              </div>
-            </div>
-          </GlassCard>
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
       {limit < filtered.length && (

@@ -10,12 +10,6 @@
     "name": "physics-aware-scada-digital-twin"
   },
   {
-    "id": "portfolio",
-    "name": "Portfolio",
-    "description": "React and TypeScript portfolio with interactive demos, research projects and Firebase contact workflows",
-    "language": "TypeScript"
-  },
-  {
     "id": "eventara-utsav-ai",
     "name": "utsav-ai"
   },

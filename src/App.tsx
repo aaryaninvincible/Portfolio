@@ -13,6 +13,7 @@ import { HomePage } from './pages/HomePage';
 const PythonDsaPage = React.lazy(() => import('./pages/PythonDsaPage').then(module => ({ default: module.PythonDsaPage })));
 const UpdatesPage = React.lazy(() => import('./pages/UpdatesPage').then(module => ({ default: module.UpdatesPage })));
 const BuyProjectsPage = React.lazy(() => import('./pages/BuyProjectsPage').then(module => ({ default: module.BuyProjectsPage })));
+const ProjectPage = React.lazy(() => import('./pages/ProjectPage').then(module => ({ default: module.ProjectPage })));
 const AllWorkPage = React.lazy(() => import('./pages/AllWorkPage').then(module => ({ default: module.AllWorkPage })));
 const AdminPage = React.lazy(() => import('./pages/AdminPage').then(module => ({ default: module.AdminPage })));
 const ResumePage = React.lazy(() => import('./pages/ResumePage').then(module => ({ default: module.ResumePage })));
@@ -237,6 +238,7 @@ const AppContent: React.FC = () => {
               <Route path="/updates" element={<UpdatesPage />} />
               <Route path="/buy-projects" element={<BuyProjectsPage />} />
               <Route path="/python-dsa" element={<PythonDsaPage />} />
+              <Route path="/projects/:id" element={<ProjectPage />} />
               <Route path="/all-work" element={<AllWorkPage />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route path="/certifications" element={<CertificationsPage />} />

@@ -11,6 +11,9 @@ export type PortfolioProject = {
   repoUrl?: string;
   imageUrl?: string;
   videoUrl?: string;
+  screenshots?: string[];
+  createdAt?: string;
+  license?: string;
   badge?: string;
   highlights?: string;
   codeProtected?: boolean;
@@ -53,6 +56,7 @@ export type RepoRequest = {
 };
 
 export type StoreProject = {
+  projectId?: string;
   id: string;
   title: string;
   description: string;

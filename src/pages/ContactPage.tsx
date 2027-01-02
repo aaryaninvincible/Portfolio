@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Rocket } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 import { submitContactMessage } from '../lib/realtime';
 
 export const ContactPage: React.FC = () => {
+  const [params] = useSearchParams();
+  const project = params.get('project');
   const [contactStatus, setContactStatus] = useState('');
 
   useEffect(() => {
@@ -47,7 +50,7 @@ export const ContactPage: React.FC = () => {
           
           <div className="grid md:grid-cols-2 gap-6">
             <input name="phone" className="input-shell w-full" placeholder="Phone / WhatsApp (optional)" />
-            <select name="topic" className="input-shell w-full bg-black/50 text-slate-300 cursor-pointer" required defaultValue="">
+            <select name="topic" className="input-shell w-full bg-black/50 text-slate-300 cursor-pointer" required defaultValue={project ? 'Buy / Purchase Project Inquiry' : ''}>
               <option value="" disabled>Select a Topic</option>
               <option value="Request a Custom Project">Request a Custom Project</option>
               <option value="Buy / Purchase Project Inquiry">Buy / Purchase Project Inquiry</option>
@@ -57,7 +60,8 @@ export const ContactPage: React.FC = () => {
           </div>
 
           <textarea 
-            name="message" 
+            name="message"
+            defaultValue={project ? `I'd like to learn more about ${project}. ` : ''}
             className="input-shell w-full min-h-[150px]" 
             placeholder="Tell me what you want to build or inquire about..." 
             required 

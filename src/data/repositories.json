@@ -2,223 +2,590 @@
   {
     "id": "glassboard",
     "name": "Glassboard",
-    "description": "Custom Android keyboard with multilingual layouts, text snippets and adjustable themes",
-    "language": "Kotlin"
+    "description": "A Kotlin and Jetpack Compose keyboard for Android with multilingual layouts, clipboard history and quick text expansion.",
+    "language": "Kotlin",
+    "createdAt": "2026-12-29T17:41:59Z",
+    "pushedAt": "2026-12-30T12:53:52Z",
+    "languages": [
+      "Kotlin",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "screenshots": [
+      "/previews/glassboard-detail.webp"
+    ],
+    "highlights": "14+ language layouts | Text and image clipboard | Custom dictionary and snippets | Animated themes and adjustable key sizes"
   },
   {
     "id": "scada-digital-twin",
-    "name": "physics-aware-scada-digital-twin"
+    "name": "physics-aware-scada-digital-twin",
+    "createdAt": "2026-08-30T12:54:55Z",
+    "pushedAt": "2026-12-30T09:13:40Z",
+    "languages": [
+      "Python",
+      "C",
+      "C#",
+      "TeX",
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "Dockerfile"
+    ]
   },
   {
     "id": "eventara-utsav-ai",
-    "name": "utsav-ai"
+    "name": "utsav-ai",
+    "createdAt": "2026-11-01T11:48:17Z",
+    "pushedAt": "2026-12-30T09:11:38Z",
+    "languages": [
+      "TypeScript",
+      "CSS",
+      "HTML",
+      "JavaScript"
+    ]
   },
   {
     "id": "dsa-python",
-    "name": "Dsa-By-python"
+    "name": "Dsa-By-python",
+    "createdAt": "2026-08-30T12:36:17Z",
+    "pushedAt": "2026-12-30T09:11:35Z",
+    "languages": [
+      "Python"
+    ]
   },
   {
     "id": "aryan-island",
     "name": "Aryan_Island",
     "description": "C++20 desktop overlay for Windows 10 and 11 with an expandable glass panel",
-    "language": "C++"
+    "language": "C++",
+    "createdAt": "2026-11-10T09:49:09Z",
+    "pushedAt": "2026-12-30T09:11:33Z",
+    "languages": [
+      "C++",
+      "Batchfile",
+      "C"
+    ],
+    "license": "GNU General Public License v3.0",
+    "screenshots": [
+      "/previews/aryan-island-detail.webp"
+    ]
   },
   {
     "id": "whitemagiccamera",
     "name": "WhiteMagicCamera",
     "description": "Android camera with manual exposure controls, histograms and adjustable 3D LUT grading",
-    "language": "Kotlin"
+    "language": "Kotlin",
+    "createdAt": "2026-12-29T17:42:15Z",
+    "pushedAt": "2026-12-30T09:11:29Z",
+    "languages": [
+      "Kotlin"
+    ]
   },
   {
     "id": "droply",
     "name": "Droply",
     "description": "Android share-sheet companion for files, links and apps with nearby device discovery",
-    "language": "Kotlin"
+    "language": "Kotlin",
+    "createdAt": "2026-12-29T17:42:07Z",
+    "pushedAt": "2026-12-30T09:11:27Z",
+    "languages": [
+      "Kotlin"
+    ]
   },
   {
     "id": "cognirag-agent",
     "name": "CogniRAG-Agent",
     "description": "FastAPI document question answering with BM25, vector search, reciprocal rank fusion and agent traces",
-    "language": "Python"
+    "language": "Python",
+    "createdAt": "2026-10-06T21:01:04Z",
+    "pushedAt": "2026-12-30T09:11:19Z",
+    "languages": [
+      "Python",
+      "CSS",
+      "HTML",
+      "JavaScript",
+      "Dockerfile"
+    ],
+    "license": "MIT License",
+    "screenshots": [
+      "/previews/cognirag-agent-detail.webp"
+    ]
   },
   {
     "id": "livewallx",
-    "name": "Wallpaper_app"
+    "name": "Wallpaper_app",
+    "createdAt": "2026-08-30T13:13:24Z",
+    "pushedAt": "2026-12-30T08:13:51Z",
+    "languages": [
+      "Dart",
+      "Kotlin"
+    ]
   },
   {
     "id": "tivi-streamer",
-    "name": "tivi-retro-streamer"
+    "name": "tivi-retro-streamer",
+    "createdAt": "2026-08-30T13:12:55Z",
+    "pushedAt": "2026-12-30T08:13:51Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
   },
   {
     "id": "android-widget-suite",
-    "name": "widget-app"
+    "name": "widget-app",
+    "createdAt": "2026-08-30T13:13:32Z",
+    "pushedAt": "2026-12-30T08:13:50Z",
+    "languages": [
+      "Kotlin"
+    ]
   },
   {
     "id": "sunflower-love-letter",
-    "name": "sunflower-love-letter"
+    "name": "sunflower-love-letter",
+    "createdAt": "2026-11-05T22:15:48Z",
+    "pushedAt": "2026-12-30T08:13:01Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "Python",
+      "HTML"
+    ]
   },
   {
     "id": "romantic-birthday-wish",
-    "name": "romantic-birthday-wish"
+    "name": "romantic-birthday-wish",
+    "createdAt": "2026-11-05T22:14:38Z",
+    "pushedAt": "2026-12-30T08:13:01Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
   },
   {
     "id": "sunflower-experience",
-    "name": "sunflower-showcase"
+    "name": "sunflower-showcase",
+    "createdAt": "2026-08-18T09:10:40Z",
+    "pushedAt": "2026-12-30T08:13:01Z",
+    "languages": [
+      "CSS",
+      "HTML",
+      "JavaScript",
+      "Python"
+    ]
   },
   {
     "id": "sashi-task-hub",
     "name": "sashi-task-hub",
     "description": "Team task management application with role-based access controls",
-    "language": "JavaScript"
+    "language": "JavaScript",
+    "createdAt": "2026-05-03T09:14:07Z",
+    "pushedAt": "2026-12-30T08:13:01Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
   },
   {
     "id": "proposal-website",
     "name": "proposal-website",
     "description": "Next.js proposal website with setup instructions and design notes",
-    "language": "TypeScript"
+    "language": "TypeScript",
+    "createdAt": "2026-04-14T06:28:34Z",
+    "pushedAt": "2026-12-30T08:12:08Z",
+    "languages": [
+      "TypeScript",
+      "CSS",
+      "Shell",
+      "JavaScript"
+    ]
   },
   {
     "id": "projects",
     "name": "Projects",
     "description": "Collection of web development projects and interface experiments",
-    "language": "Python"
+    "language": "Python",
+    "createdAt": "2024-07-24T16:04:29Z",
+    "pushedAt": "2026-12-30T08:12:08Z",
+    "languages": [
+      "Python",
+      "HTML",
+      "JavaScript",
+      "CSS",
+      "C",
+      "TypeScript",
+      "SCSS",
+      "Cython",
+      "PowerShell",
+      "Roff",
+      "EJS",
+      "Batchfile",
+      "Dockerfile",
+      "Shell",
+      "Pug"
+    ]
   },
   {
     "id": "prepforge-platform",
-    "name": "prepforge"
+    "name": "prepforge",
+    "createdAt": "2026-11-05T22:19:24Z",
+    "pushedAt": "2026-12-30T08:12:07Z",
+    "languages": [
+      "TypeScript",
+      "Python",
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
   },
   {
     "id": "paste2plan",
-    "name": "paste2plan"
+    "name": "paste2plan",
+    "createdAt": "2026-10-11T12:19:43Z",
+    "pushedAt": "2026-12-30T08:12:07Z",
+    "languages": [
+      "Dart",
+      "HTML",
+      "Java",
+      "Kotlin"
+    ]
   },
   {
     "id": "propossal-website",
     "name": "Propossal-website",
     "description": "Personal proposal website source and creative assets",
-    "language": "Software"
+    "language": "Software",
+    "createdAt": "2026-04-14T07:22:49Z",
+    "pushedAt": "2026-12-30T08:12:07Z",
+    "languages": []
   },
   {
     "id": "live-tv",
     "name": "Live-Tv",
     "description": "Node.js playlist proxy and browser player for authorized IPTV streams",
-    "language": "JavaScript"
+    "language": "JavaScript",
+    "createdAt": "2026-04-14T07:05:03Z",
+    "pushedAt": "2026-12-30T08:11:30Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "Batchfile"
+    ]
   },
   {
     "id": "nothing-dialer",
-    "name": "nothing_dialer"
+    "name": "nothing_dialer",
+    "createdAt": "2026-11-05T22:18:04Z",
+    "pushedAt": "2026-12-30T08:11:29Z",
+    "languages": [
+      "Dart",
+      "HTML",
+      "C++",
+      "Kotlin",
+      "CMake",
+      "C"
+    ]
   },
   {
     "id": "parsa-birthday",
     "name": "parsa-birthday",
     "description": "Interactive birthday scrapbook with handcrafted illustrations and memories",
-    "language": "CSS"
+    "language": "CSS",
+    "createdAt": "2026-10-07T17:55:43Z",
+    "pushedAt": "2026-12-30T08:11:29Z",
+    "languages": [
+      "CSS",
+      "HTML",
+      "JavaScript"
+    ]
   },
   {
     "id": "lofi-coder",
-    "name": "lofi-coder-vscode"
+    "name": "lofi-coder-vscode",
+    "createdAt": "2026-08-30T13:12:49Z",
+    "pushedAt": "2026-12-30T08:11:29Z",
+    "languages": [
+      "TypeScript"
+    ]
   },
   {
     "id": "new-folder",
     "name": "New-folder",
     "description": "Crafty Crow storefront assets, responsive banners and product listing templates",
-    "language": "Software"
+    "language": "Software",
+    "createdAt": "2026-04-14T07:07:21Z",
+    "pushedAt": "2026-12-30T08:11:29Z",
+    "languages": []
   },
   {
     "id": "liquid-glass-ui",
-    "name": "liquid-glass-ui"
+    "name": "liquid-glass-ui",
+    "createdAt": "2026-11-05T22:10:00Z",
+    "pushedAt": "2026-12-30T08:10:43Z",
+    "languages": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Kotlin"
+    ]
   },
   {
     "id": "fitness-rewired",
-    "name": "fitness-rewired-site"
+    "name": "fitness-rewired-site",
+    "createdAt": "2026-03-13T19:16:40Z",
+    "pushedAt": "2026-12-30T08:10:42Z",
+    "languages": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
   },
   {
     "id": "chrome-coursera-assistant",
-    "name": "Chrome-Coursera-Extension"
+    "name": "Chrome-Coursera-Extension",
+    "createdAt": "2026-10-11T12:16:52Z",
+    "pushedAt": "2026-12-30T08:10:04Z",
+    "languages": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ]
   },
   {
     "id": "birthday-memory-site",
-    "name": "birthday-memory-site"
+    "name": "birthday-memory-site",
+    "createdAt": "2026-08-30T12:49:32Z",
+    "pushedAt": "2026-12-30T08:10:04Z",
+    "languages": [
+      "JavaScript",
+      "Batchfile",
+      "CSS",
+      "PowerShell"
+    ]
   },
   {
     "id": "cognodb-benchmark",
     "name": "cognodb-benchmark",
     "description": "Python benchmark suite for comparing CognoDB Cloud with other graph databases",
-    "language": "Python"
+    "language": "Python",
+    "createdAt": "2026-08-06T14:20:43Z",
+    "pushedAt": "2026-12-30T08:10:04Z",
+    "languages": [
+      "Python"
+    ]
   },
   {
     "id": "codesworld.exe",
     "name": "codesworld.exe",
     "description": "Static profile website with two HTML pages and a shared stylesheet",
-    "language": "HTML"
+    "language": "HTML",
+    "createdAt": "2024-01-28T12:15:32Z",
+    "pushedAt": "2026-12-30T08:10:04Z",
+    "languages": [
+      "HTML",
+      "CSS"
+    ]
   },
   {
     "id": "beatwave-music",
-    "name": "BeatWave"
+    "name": "BeatWave",
+    "createdAt": "2026-11-05T22:22:13Z",
+    "pushedAt": "2026-12-30T08:10:03Z",
+    "languages": [
+      "Kotlin",
+      "JavaScript",
+      "C++",
+      "Python",
+      "TypeScript",
+      "HTML",
+      "CMake"
+    ],
+    "license": "GNU General Public License v3.0",
+    "screenshots": [
+      "/previews/beatwave-music-detail.webp"
+    ]
   },
   {
     "id": "aaryantube",
     "name": "AaryanTube",
     "description": "Native Android music player combining a local library with the YouTube Music catalog",
-    "language": "C++"
+    "language": "C++",
+    "createdAt": "2026-12-19T10:29:32Z",
+    "pushedAt": "2026-12-30T08:08:58Z",
+    "languages": [
+      "C++",
+      "JavaScript",
+      "Python",
+      "CMake",
+      "HTML",
+      "CSS",
+      "Objective-C++",
+      "Shell",
+      "Java",
+      "C",
+      "PowerShell",
+      "Batchfile"
+    ],
+    "license": "BSD 4-Clause \"Original\" or \"Old\" License"
   },
   {
     "id": "alfaz-lyrics",
-    "name": "alfaz-lyrics"
+    "name": "alfaz-lyrics",
+    "createdAt": "2026-11-05T22:20:30Z",
+    "pushedAt": "2026-12-30T08:08:58Z",
+    "languages": [
+      "TypeScript",
+      "CSS",
+      "JavaScript"
+    ]
   },
   {
     "id": "anurag-portfolio",
-    "name": "anurag-portfolio"
+    "name": "anurag-portfolio",
+    "createdAt": "2026-08-30T12:50:25Z",
+    "pushedAt": "2026-12-30T08:08:58Z",
+    "languages": [
+      "HTML",
+      "JavaScript",
+      "CSS"
+    ]
   },
   {
     "id": "ai-removal",
-    "name": "ai-removal"
+    "name": "ai-removal",
+    "createdAt": "2026-08-30T12:36:06Z",
+    "pushedAt": "2026-12-30T08:08:58Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
   },
   {
     "id": "auto-rating-agent-ai",
     "name": "Auto-rating-agent-ai",
     "description": "Browser automation experiment for Google review workflows",
-    "language": "TypeScript"
+    "language": "TypeScript",
+    "createdAt": "2026-04-14T06:59:24Z",
+    "pushedAt": "2026-12-30T08:08:58Z",
+    "languages": [
+      "TypeScript",
+      "HTML"
+    ]
   },
   {
     "id": "dsa-project",
     "name": "DSA_PROJECT",
     "description": "Interactive sorting and tree visualizations with Python examples",
-    "language": "Python"
+    "language": "Python",
+    "createdAt": "2026-04-14T07:04:02Z",
+    "pushedAt": "2026-12-30T08:07:50Z",
+    "languages": [
+      "Python",
+      "C",
+      "Cython",
+      "C++",
+      "HTML",
+      "Fortran",
+      "JavaScript",
+      "PowerShell",
+      "CSS",
+      "Roff",
+      "Meson",
+      "Batchfile",
+      "Go Template",
+      "Lua"
+    ]
   },
   {
     "id": "better-prompt",
-    "name": "better_prompt"
+    "name": "better_prompt",
+    "createdAt": "2026-11-05T22:16:53Z",
+    "pushedAt": "2026-12-30T08:07:49Z",
+    "languages": [
+      "Python"
+    ]
   },
   {
     "id": "solarfiber-ai",
-    "name": "Optical-fibre-daylight-software"
+    "name": "Optical-fibre-daylight-software",
+    "createdAt": "2026-10-11T12:18:10Z",
+    "pushedAt": "2026-12-30T08:07:49Z",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "Python"
+    ]
   },
   {
     "id": "pdf-project",
     "name": "pdf-project",
     "description": "PyMuPDF utility that groups certificate pages by paper ID and exports individual PDFs",
-    "language": "Python"
+    "language": "Python",
+    "createdAt": "2026-04-14T07:07:40Z",
+    "pushedAt": "2026-12-30T08:07:49Z",
+    "languages": [
+      "Python"
+    ]
   },
   {
     "id": "crop-sowing-backend-full",
     "name": "crop_sowing_backend_full",
     "description": "Streamlit farming dashboard for crop recommendations, risk estimates and sowing suitability",
-    "language": "Python"
+    "language": "Python",
+    "createdAt": "2026-04-14T07:01:15Z",
+    "pushedAt": "2026-12-30T08:07:49Z",
+    "languages": [
+      "Python",
+      "HTML",
+      "JavaScript",
+      "CSS",
+      "Dockerfile"
+    ]
   },
   {
     "id": "faminas-african-american-restaurant",
-    "name": "faminas-african-american-restaurant"
+    "name": "faminas-african-american-restaurant",
+    "createdAt": "2026-11-05T22:21:38Z",
+    "pushedAt": "2026-12-30T08:06:45Z",
+    "languages": [
+      "TypeScript",
+      "CSS",
+      "HTML",
+      "PHP",
+      "JavaScript"
+    ]
   },
   {
     "id": "fraudguard-ml-api",
     "name": "FraudGuard-ML-API",
     "description": "FastAPI service for machine learning fraud detection and transaction risk scoring",
-    "language": "Python"
+    "language": "Python",
+    "createdAt": "2026-10-06T20:38:38Z",
+    "pushedAt": "2026-12-30T08:06:45Z",
+    "languages": [
+      "Python",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Jupyter Notebook",
+      "Dockerfile"
+    ],
+    "license": "MIT License"
   },
   {
     "id": "ml-mini-proj",
     "name": "ML-MINI-PROJ",
     "description": "",
-    "language": "Software"
+    "language": "Software",
+    "createdAt": "2026-04-14T07:05:43Z",
+    "pushedAt": "2026-04-14T07:05:44Z",
+    "languages": []
   }
 ]

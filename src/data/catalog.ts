@@ -42,11 +42,12 @@ const demos: Record<string, string> = {
 
 const images = new Set<string>(previews);
 const curated = new Map(mainBigProjects.map(project => [project.id, project]));
-const snapshot = repositories.map(({ id, name, description, language }): PortfolioProject => ({
+const snapshot = repositories.map(({ id, name, description, language, languages, createdAt, pushedAt, license, screenshots, highlights }): PortfolioProject => ({
   id,
   title: id === 'new-folder' ? 'Crafty Crow storefront' : name.replace(/[-_]/g, ' '),
   description: description || 'Browse the project files and documentation on GitHub.',
-  technologies: language ? [language] : [],
+  technologies: languages.length ? languages : language ? [language] : [],
+  createdAt, updatedAt: pushedAt, license, screenshots, highlights,
   category: language === 'Kotlin' ? 'Android' : language || 'Software',
   source: 'github',
   ...curated.get(id),

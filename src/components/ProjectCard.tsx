@@ -1,4 +1,5 @@
-import { Bookmark, ExternalLink, Github, Layers, ShoppingBag } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Bookmark, ExternalLink, Github, Layers, ArrowUpRight } from 'lucide-react';
 import type { PortfolioProject } from '../types';
 import { GlassCard } from './GlassCard';
 
@@ -17,6 +18,9 @@ const summaries: Record<string, [string, string]> = {
 };
 
 export function ProjectCard({ project, onDetails, saved, onSave }: ProjectCardProps) {
+  const location = useLocation();
+  const state = location.pathname === '/all-work' ? { gallery: location.search } : undefined;
+  const path = '/projects/' + encodeURIComponent(project.id);
   const Heading = onDetails ? 'h3' : 'h2';
   const [title, description] = summaries[project.id] ?? [
     project.title.split(/ [—–-] /)[0],
@@ -28,9 +32,10 @@ export function ProjectCard({ project, onDetails, saved, onSave }: ProjectCardPr
   const demo = project.demoUrl && !project.demoUrl.startsWith('https://github.com/');
   return (
     <GlassCard disableTilt className="group min-w-0 flex flex-col hover:border-primary/50">
+      <Link to={path} state={state} aria-label={`View ${title}`} className="absolute inset-0 z-10 rounded-2xl focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" />
       <div className="relative aspect-[8/5] shrink-0 overflow-hidden border-b border-white/10 bg-gradient-to-br from-primary/10 via-dark to-secondary/10">
         {project.videoUrl ? (
-          <video src={project.videoUrl} controls playsInline preload="none" className="absolute inset-0 w-full h-full object-contain" />
+          <video src={project.videoUrl} controls playsInline preload="none" className="absolute inset-0 z-20 w-full h-full object-contain" />
         ) : project.imageUrl ? (
           <img src={project.imageUrl} alt={title} width={960} height={600} loading="lazy" decoding="async"
             className="absolute inset-0 w-full h-full object-contain motion-safe:group-hover:scale-[1.025] transition-transform duration-300" />
@@ -44,13 +49,13 @@ export function ProjectCard({ project, onDetails, saved, onSave }: ProjectCardPr
           {onSave && (
             <button type="button" onClick={onSave} aria-pressed={saved} aria-label={`Save ${title}`}
               title={saved ? 'Remove from saved' : 'Save project'}
-              className="shrink-0 p-2 -mr-2 text-slate-300 hover:text-primary aria-pressed:text-primary">
+              className="relative z-20 shrink-0 p-2 -mr-2 text-slate-300 hover:text-primary aria-pressed:text-primary">
               <Bookmark size={18} fill={saved ? 'currentColor' : 'none'} />
             </button>
           )}
           {onDetails && (
             <button type="button" onClick={() => onDetails(project)} aria-label={`Deep specs for ${title}`}
-              className="shrink-0 flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-xs font-semibold text-light hover:border-primary">
+              className="relative z-20 shrink-0 flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-xs font-semibold text-light hover:border-primary">
               <Layers size={13} /> Deep Specs
             </button>
           )}
@@ -64,13 +69,14 @@ export function ProjectCard({ project, onDetails, saved, onSave }: ProjectCardPr
             <span key={tag} title={tag} className="shrink-0 max-w-full truncate rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-xs text-slate-300">{tag}</span>
           ))}
         </div>
-        <div className="flex items-center gap-5 border-t border-white/10 pt-3 text-sm font-bold">
-          {demo && <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-primary hover:underline">Live demo <ExternalLink size={14} /></a>}
-          {project.repoUrl ? (
-            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-light hover:underline"><Github size={15} /> GitHub</a>
-          ) : (
-            <a href={`/buy-projects?select=${encodeURIComponent(project.id)}`} className="inline-flex items-center gap-1.5 text-light hover:underline"><ShoppingBag size={15} /> Buy project</a>
+        <div className="flex items-center gap-4 border-t border-white/10 pt-3 text-sm font-bold">
+          {demo && <a href={project.demoUrl} target="_blank" rel="noreferrer" className="relative z-20 inline-flex items-center gap-1.5 text-primary hover:underline">Live demo <ExternalLink size={14} /></a>}
+          {project.repoUrl && (
+            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="relative z-20 inline-flex items-center gap-1.5 text-light hover:underline"><Github size={15} /> GitHub</a>
           )}
+          <Link to={path} state={state} className="relative z-20 ml-auto inline-flex items-center gap-1 text-primary hover:underline">
+            Details <ArrowUpRight size={15} />
+          </Link>
         </div>
       </div>
     </GlassCard>

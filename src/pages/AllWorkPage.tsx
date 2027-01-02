@@ -1,32 +1,25 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Bookmark, Search } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { ProjectCard } from '../components/ProjectCard';
-import { fetchGitHubProjects } from '../lib/github';
-import { subscribeToProjects } from '../lib/realtime';
-import { buildCatalog } from '../data/catalog';
-import type { PortfolioProject } from '../types';
+import { useProjects } from '../data/useProjects';
 
 export const AllWorkPage: React.FC = () => {
-  const [filter, setFilter] = useState('All');
-  const [adminProjects, setAdminProjects] = useState<PortfolioProject[]>([]);
-  const [githubProjects, setGithubProjects] = useState<PortfolioProject[]>([]);
+  const projects = useProjects();
+  const [params, setParams] = useSearchParams();
+  const filter = params.get('category') || 'All';
+  const query = params.get('q') || '';
+  const liveOnly = params.has('live');
+  const savedOnly = params.has('saved');
+  const limit = Math.max(12, Number.parseInt(params.get('limit') || '', 10) || 12);
+  function updateView(key: string, value: string) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    if (key !== 'limit') next.delete('limit');
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
 
-  useEffect(() => {
-    const unsubscribe = subscribeToProjects(setAdminProjects);
-    fetchGitHubProjects()
-      .then(setGithubProjects)
-      .catch(() => setGithubProjects([]));
-    return unsubscribe;
-  }, []);
-
-  const projects = useMemo(() => buildCatalog(adminProjects, githubProjects), [adminProjects, githubProjects]);
-
-
-  const [params] = useSearchParams();
-  const [query, setQuery] = useState(params.get('q') || '');
-  const [liveOnly, setLiveOnly] = useState(false);
-  const [savedOnly, setSavedOnly] = useState(false);
   const [saved, setSaved] = useState<string[]>(() => {
     try {
       const ids: unknown = JSON.parse(localStorage.getItem('saved-projects') || '[]');
@@ -39,15 +32,6 @@ export const AllWorkPage: React.FC = () => {
     try { localStorage.setItem('saved-projects', JSON.stringify(next)); }
     catch { /* Storage may be disabled. Keep the current tab usable. */ }
   }
-  const [limit, setLimit] = useState(12);
-  useEffect(() => {
-    setQuery(params.get('q') || '');
-    setFilter('All');
-    setLiveOnly(false);
-    setSavedOnly(false);
-    setLimit(12);
-  }, [params]);
-
   const categories = Array.from(new Set(projects.map(project => project.category || 'Software'))).sort();
   const term = query.trim().toLowerCase();
   const filtered = projects.filter(project =>
@@ -72,18 +56,18 @@ export const AllWorkPage: React.FC = () => {
           <Search className="absolute left-4 top-4 text-slate-400" size={18} />
           <input type="search" aria-label="Search projects" placeholder="Search projects or technologies"
             className="w-full h-12 rounded-xl pl-11 pr-3 bg-white/5 border border-white/15 text-light focus:border-primary"
-            value={query} onChange={event => { setQuery(event.target.value); setLimit(12); }} />
+            value={query} onChange={event => updateView('q', event.target.value)} />
         </label>
-        <select aria-label="Category" value={filter} onChange={event => { setFilter(event.target.value); setLimit(12); }}
+        <select aria-label="Category" value={filter} onChange={event => updateView('category', event.target.value === 'All' ? '' : event.target.value)}
           className="col-span-2 md:col-span-1 h-12 rounded-xl px-4 bg-dark text-light border border-white/15 md:max-w-48">
           <option value="All">All categories</option>
           {categories.map(category => <option key={category}>{category}</option>)}
         </select>
-        <button aria-pressed={liveOnly} onClick={() => { setLiveOnly(!liveOnly); setLimit(12); }}
+        <button aria-pressed={liveOnly} onClick={() => updateView('live', liveOnly ? '' : '1')}
           className="h-12 rounded-xl px-2 md:px-4 text-sm border border-white/15 text-light aria-pressed:bg-primary aria-pressed:text-black">
           Live demos only
         </button>
-        <button aria-pressed={savedOnly} onClick={() => { setSavedOnly(!savedOnly); setLimit(12); }}
+        <button aria-pressed={savedOnly} onClick={() => updateView('saved', savedOnly ? '' : '1')}
           className="inline-flex items-center justify-center gap-2 h-12 rounded-xl px-2 md:px-4 text-sm border border-white/15 text-light aria-pressed:bg-primary aria-pressed:text-black">
           <Bookmark size={16} /> Saved ({saved.length})
         </button>
@@ -97,7 +81,7 @@ export const AllWorkPage: React.FC = () => {
         ))}
       </div>
       {limit < filtered.length && (
-        <button onClick={() => setLimit(limit + 12)} className="block mx-auto glass px-8 py-3 rounded-xl text-primary font-bold">
+        <button onClick={() => updateView('limit', String(limit + 12))} className="block mx-auto glass px-8 py-3 rounded-xl text-primary font-bold">
           Show more projects
         </button>
       )}

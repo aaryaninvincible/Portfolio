@@ -13,11 +13,8 @@ import {
   Linkedin,
   Mail,
   ShieldCheck,
-  ShoppingBag,
   Sparkles,
   Trophy,
-  X,
-  Activity,
   Youtube,
 } from 'lucide-react';
 import { ProjectCard } from '../components/ProjectCard';
@@ -27,13 +24,10 @@ import { MiniGames } from '../components/MiniGames';
 import { MusicPlaylistWidget } from '../components/MusicPlaylist';
 import { TechStackShowcase } from '../components/TechStackShowcase';
 import { LiquidGlassDrop } from '../components/LiquidGlassDrop';
-import { buildCatalog } from '../data/catalog';
+import { useProjects } from '../data/useProjects';
+import { ProjectSpecs } from '../components/ProjectSpecs';
 import { linkedInCertificates } from '../data/profile';
-import { fetchGitHubProjects } from '../lib/github';
-import {
-  subscribeToCertificates,
-  subscribeToProjects,
-} from '../lib/realtime';
+import { subscribeToCertificates } from '../lib/realtime';
 import type { Certificate, PortfolioProject } from '../types';
 
 const skillCategories = [
@@ -53,8 +47,7 @@ const projectCategories = [
 ];
 
 export const HomePage: React.FC = () => {
-  const [adminProjects, setAdminProjects] = useState<PortfolioProject[]>([]);
-  const [githubProjects, setGithubProjects] = useState<PortfolioProject[]>([]);
+  const projects = useProjects();
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [selectedProjectCategory, setSelectedProjectCategory] = useState('All Innovations');
   const [visibleProjectCount, setVisibleProjectCount] = useState(6);
@@ -63,12 +56,7 @@ export const HomePage: React.FC = () => {
   const [showScrollPopup, setShowScrollPopup] = useState(false);
 
   useEffect(() => {
-    const unsubProjects = subscribeToProjects(setAdminProjects);
     const unsubCertificates = subscribeToCertificates(setCertificates);
-
-    fetchGitHubProjects()
-      .then(setGithubProjects)
-      .catch(() => setGithubProjects([]));
 
     const timerShow = setTimeout(() => {
       setShowScrollPopup(true);
@@ -79,14 +67,12 @@ export const HomePage: React.FC = () => {
     }, 12000);
 
     return () => {
-      unsubProjects();
       unsubCertificates();
       clearTimeout(timerShow);
       clearTimeout(timerHide);
     };
   }, []);
 
-  const projects = useMemo(() => buildCatalog(adminProjects, githubProjects), [adminProjects, githubProjects]);
 
 
   const filteredProjects = useMemo(() => {
@@ -719,110 +705,9 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
 
-        {/* Liquid Glass Deep Architecture & Specs Modal */}
-        <AnimatePresence>
-          {selectedSpecProject && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl animate-fadeIn">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl liquid-glass-header border border-white/20 p-6 sm:p-8 shadow-2xl space-y-6"
-              >
-                {/* Modal Header */}
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="text-xs font-bold text-secondary uppercase tracking-widest font-mono">
-                      {selectedSpecProject.category} &bull; Architecture Dossier
-                    </span>
-                    <h3 className="text-2xl sm:text-3xl font-orbitron font-bold text-white mt-1">
-                      {selectedSpecProject.title}
-                    </h3>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSpecProject(null)}
-                    className="p-2 rounded-full liquid-glass-capsule text-slate-300 hover:text-white transition-colors shrink-0"
-                    title="Close"
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
-
-                {/* Key Metrics / Highlights Pill */}
-                {selectedSpecProject.highlights && (
-                  <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
-                    <Activity size={18} className="text-emerald-400 shrink-0" />
-                    <span>{selectedSpecProject.highlights}</span>
-                  </div>
-                )}
-
-                {/* Full Architecture Description */}
-                <div className="space-y-2">
-                  <h4 className="text-xs uppercase tracking-widest text-primary font-mono font-bold">
-                    System Architecture &amp; Methodology
-                  </h4>
-                  <p className="text-slate-200 text-sm sm:text-base font-sans leading-relaxed">
-                    {selectedSpecProject.description}
-                  </p>
-                </div>
-
-                {/* Impact & Use Case */}
-                {selectedSpecProject.useCase && (
-                  <div className="space-y-2 p-4 rounded-2xl liquid-glass-capsule border-white/10">
-                    <h4 className="text-xs uppercase tracking-widest text-secondary font-mono font-bold">
-                      Operational Impact &amp; Domain Application
-                    </h4>
-                    <p className="text-slate-300 text-sm font-sans italic">
-                      {selectedSpecProject.useCase}
-                    </p>
-                  </div>
-                )}
-
-                {/* Full Tech Stack */}
-                <div className="space-y-2">
-                  <h4 className="text-xs uppercase tracking-widest text-slate-400 font-mono font-bold">
-                    Technologies &amp; Libraries
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedSpecProject.technologies.map((t) => (
-                      <span key={t} className="px-3 py-1 rounded-full bg-white/10 text-white font-mono text-xs border border-white/15">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Action CTA Buttons */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
-                  <div className="flex items-center gap-3">
-                    {selectedSpecProject.demoUrl && (!selectedSpecProject.demoUrl.includes('github.com') || selectedSpecProject.demoUrl.includes('.github.io')) && (
-                      <a
-                        href={selectedSpecProject.demoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-primary text-black font-bold font-sans text-sm hover:brightness-110 transition-all inline-flex items-center gap-1.5 shadow-[0_0_20px_rgba(255,115,0,0.4)]"
-                      >
-                        Live Demo <ExternalLink size={15} />
-                      </a>
-                    )}
-                    <a
-                      href={`/buy-projects?select=${encodeURIComponent(selectedSpecProject.id)}`}
-                      className="px-5 py-2.5 rounded-xl liquid-glass-capsule text-white font-bold font-sans text-sm hover:border-primary/50 transition-all inline-flex items-center gap-1.5"
-                    >
-                      Request project <ShoppingBag size={15} />
-                    </a>
-                  </div>
-
-                  <span className="text-xs text-emerald-400 flex items-center gap-1.5 font-mono">
-                    {selectedSpecProject.repoUrl ? <a href={selectedSpecProject.repoUrl} target="_blank" rel="noreferrer">View on GitHub ↗</a> : 'Proprietary Code Protected'}
-                  </span>
-                </div>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
+        {selectedSpecProject && (
+          <ProjectSpecs project={selectedSpecProject} onClose={() => setSelectedSpecProject(null)} />
+        )}
 
         {/* Project Controls: Show More / Show Less & View All Showcase */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-4">

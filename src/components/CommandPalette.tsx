@@ -142,7 +142,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onOpen, 
         category: 'Projects',
         icon: <Code size={16} className="text-primary" />,
         action: () => {
-          navigate('/all-work?q=' + encodeURIComponent(project.title));
+          navigate('/projects/' + encodeURIComponent(project.id));
           onClose();
         },
       });
